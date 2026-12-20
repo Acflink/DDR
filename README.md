@@ -1,0 +1,10 @@
+# DDR Lern-App
+
+Lern-App für die WSK-Klausur (2. Lehrjahr): die DDR von der Gründung 1949 bis zur Wiedervereinigung 1990.
+
+- 6 Lektionen mit Kurzfassung
+- Zeitstrahl nach Epochen
+- 20 Karteikarten
+- Quiz mit 28 Fragen und Auswertung
+
+Einfach `index.html` im Browser öffnen. Mit GitHub Pages (Settings → Pages → Branch `main`) läuft die App auch online.

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDR Lern-App</title>
+<meta name="claude:search" content="Blaue Lern-App für eine WSK-Klausur zur Geschichte der DDR von der Gründung 1949 bis zur Wiedervereinigung 1990, im Look der Berliner Mauer mit Betonplatten und Graffiti. Mit Lektionen samt Kurzfassung, Zeitstrahl nach Epochen, Karteikarten zum Umdrehen und einem Quiz mit Auswertung. Ähnlich einer Lernkarten-App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Instrument+Sans:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#070d22);--card:light-dark(#fff,#101a3d);--ink:light-dark(#0b1633,#e8eeff);--mute:light-dark(#4d5875,#a3b0d4);--blue:light-dark(#1747e6,#5b82ff);--sky:#1747e6;--night:#0a1d66;--slab:light-dark(#d9d6cf,#3a3f4c);--slab2:light-dark(#c4c0b7,#2e333f);--soft:light-dark(#dfe7ff,#17245a);--line:light-dark(#d3dbf0,#24346b);--y:#ffc93c;--r:#e0413a;--ok:#13a36b;--e1:#1747e6;--e2:#6b7280;--e3:#e5a100;--e4:#d7372f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:900;line-height:1.05;margin:0 0 .4em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+/* hero */
+.hero{background:var(--sky);color:#fff;position:relative;overflow:hidden}
+:root[data-theme=dark] .hero,.hero{background:light-dark(#1747e6,#0a1d66)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:34px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin-bottom:10px}
+.hero p{color:#d8e2ff;margin:0 0 18px;max-width:46ch}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 14px}
+.stat b{display:block;font:900 26px Archivo;font-stretch:80%}
+.stat small{color:#d8e2ff}
+.cta{background:var(--y);color:#111;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:48px;margin-bottom:28px}
+.wall{width:100%;height:auto;display:block}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;border-bottom:4px solid transparent;padding:14px 16px;font-weight:600;cursor:pointer;color:var(--mute);min-height:48px}
+nav button[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
+main{padding:28px 0 70px}
+section[hidden]{display:none}
+.lead{color:var(--mute);margin:-4px 0 22px;max-width:65ch}
+h2.v{font-size:clamp(28px,4vw,40px)}
+/* eras */
+.era{margin-bottom:28px}
+.era>h3{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:12px}
+.era>h3::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.lesson{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:16px;cursor:pointer}
+.lesson:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(10 29 102/.12)}
+.num{background:var(--slab);border-radius:8px 8px 4px 4px;box-shadow:inset 0 6px 0 var(--slab2);height:64px;display:grid;place-items:center;font:900 30px Archivo;color:var(--c)}
+.lesson strong{display:block;font-size:18px;line-height:1.25}
+.lesson small{color:var(--mute)}
+.lesson p{margin:6px 0 0;font-size:15px;color:var(--mute)}
+.tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;background:var(--soft);color:var(--blue)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+/* reader */
+.rd{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.side button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer;font-size:15px;align-items:center}
+.side button i{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 14px Archivo;font-style:normal;background:var(--slab);color:var(--ink)}
+.side button.on{background:var(--soft);font-weight:600}
+.side button.d i{background:var(--ok);color:#fff}
+.side .home{color:var(--blue);font-weight:600}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);border-top:8px solid var(--c)}
+article .kick{font-size:14px;font-weight:600;color:var(--c)}
+article h2{font-size:clamp(30px,4.5vw,44px)}
+article h3{font-size:22px;margin-top:1.3em}
+article ul,article ol{padding-left:1.2em}
+article li{margin:.3em 0}
+.kurz{background:var(--soft);border-radius:14px;padding:16px 20px;margin:16px 0 8px}
+.kurz h4{margin:0 0 6px;font:800 15px Archivo;text-transform:none;color:var(--blue)}
+.kurz ul{margin:0}
+.merk{position:relative;background:var(--slab);border-radius:10px 10px 6px 6px;box-shadow:inset 0 8px 0 var(--slab2);padding:22px 18px 14px;margin:20px 0}
+.merk b:first-child{font-family:"Permanent Marker",cursive;font-weight:400;color:var(--r);font-size:19px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--blue);font-family:Archivo;font-weight:800}
+td:first-child{font-weight:600}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:600;cursor:pointer;min-height:48px}
+.btn.g{background:var(--soft);color:var(--ink)}
+/* timeline */
+.tl{position:relative;padding-left:34px;margin-bottom:26px}
+.tl::before{content:"";position:absolute;left:12px;top:4px;bottom:4px;width:6px;border-radius:3px;background:var(--c)}
+.ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
+.ev::before{content:"";position:absolute;left:-29px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
+.ev b{font:800 18px Archivo;font-stretch:85%;color:var(--c)}
+.ev.key{border:2px solid var(--c)}
+@media(max-width:600px){.ev{grid-template-columns:1fr;gap:2px}}
+/* cards */
+.kc{max-width:600px;margin:0 auto}
+.card3{perspective:1000px;height:300px;cursor:pointer}
+.flip{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card3.on .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px 18px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:20px}
+.front{background:var(--slab);box-shadow:inset 0 14px 0 var(--slab2)}
+.front span{font:400 clamp(28px,5vw,42px) "Permanent Marker",cursive;color:var(--sky)}
+:root[data-theme=dark] .front span{color:#9db4ff}
+.front small,.back small{margin-top:14px;font-size:14px;color:var(--mute)}
+.back{background:var(--card);border:3px solid var(--blue);transform:rotateY(180deg)}
+.kbar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+.kbar i{display:block;height:100%;background:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.center{text-align:center;color:var(--mute)}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);max-width:760px;margin:0 auto}
+.q h3{font-size:clamp(22px,3.5vw,30px)}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:48px}
+.opt i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font:800 15px Archivo;font-style:normal;color:var(--blue)}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--r);background:color-mix(in srgb,var(--r) 14%,var(--card))}
+.expl{margin:14px 0 0;padding:12px 16px;border-radius:10px;background:var(--soft)}
+.big{font:900 76px Archivo;font-stretch:80%;color:var(--blue);margin:0}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.wr{text-align:left;margin-top:16px}
+.wr li{margin:.5em 0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg.deco{display:none}.rd{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:4px}.side button{flex:none;width:auto}.side button span{display:none}.side .home span{display:inline}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Die DDR: von der Gründung bis zur Einheit</h1>
+   <p>Lernen für die WSK-Klausur in vier Schritten: Lektionen lesen, Zeitstrahl merken, Karteikarten üben, Quiz bestehen.</p>
+   <div class="stats">
+    <div class="stat"><b id="s1">0/6</b><small>Lektionen gelesen</small></div>
+    <div class="stat"><b id="s2">0/28</b><small>Bestes Quiz</small></div>
+   </div>
+   <button class="cta" id="go">Weiter lernen</button>
+  </div>
+  <svg class="deco" viewBox="0 0 420 260" aria-hidden="true">
+   <g fill="#fff" opacity=".9"><rect x="180" y="40" width="70" height="12"/><rect x="176" y="52" width="78" height="10"/>
+   <g fill="#fff"><rect x="184" y="62" width="9" height="70"/><rect x="198" y="62" width="9" height="70"/><rect x="212" y="62" width="9" height="70"/><rect x="226" y="62" width="9" height="70"/><rect x="240" y="62" width="9" height="70"/></g>
+   <rect x="176" y="132" width="78" height="6"/></g>
+  </svg>
+ </div>
+ <svg class="wall" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+  <g id="slabs"></g>
+ </svg>
+</header>
+<nav><div class="wrap" role="tablist">
+ <button role="tab" data-v="lektionen" aria-selected="true">Lektionen</button>
+ <button role="tab" data-v="zeitstrahl" aria-selected="false">Zeitstrahl</button>
+ <button role="tab" data-v="karten" aria-selected="false">Karteikarten</button>
+ <button role="tab" data-v="quiz" aria-selected="false">Quiz</button>
+</div></nav>
+<main class="wrap">
+ <section id="lektionen"></section>
+ <section id="zeitstrahl" hidden></section>
+ <section id="karten" hidden></section>
+ <section id="quiz" hidden></section>
+</main>
+<script>
+{
+const L=[
+{t:"Teilung und Gründung",s:"1945–1949",h:`
+<p>Nach dem Zweiten Weltkrieg (Kapitulation am 8. Mai 1945) teilten die Siegermächte Deutschland auf. Innerhalb von vier Jahren entstanden zwei deutsche Staaten.</p>
+<h3>Die fünf Schritte zur Teilung</h3>
+<ol><li>Vier Besatzungszonen durch USA, Sowjetunion, Frankreich und Großbritannien (Potsdamer Konferenz 1945).</li>
+<li>Bizone 1947 (USA + Großbritannien), Trizone 1948 (Frankreich kommt dazu).</li>
+<li>Londoner Sechsmächtekonferenz 1948: Währungsreform im Westen, Verfassung, verfassungsgebende Versammlung.</li>
+<li><b>23. Mai 1949:</b> Grundgesetz, Gründung der <b>BRD</b>.</li>
+<li><b>7. Oktober 1949:</b> Gründung der <b>DDR</b> in der sowjetischen Zone, als Antwort auf die BRD.</li></ol>
+<h3>Wichtig</h3>
+<ul><li>Gebiet der DDR: Brandenburg, Mecklenburg, Sachsen, Sachsen-Anhalt, Thüringen.</li>
+<li>Ziele der Sieger („5 D“): Demilitarisierung, Entnazifizierung, Dezentralisierung, Demontage, Demokratisierung.</li>
+<li>Berlin bekam einen Sonderstatus: vier Sektoren, gemeinsam besetzt.</li>
+<li>Demontage: Industrieanlagen wurden abgebaut und abtransportiert, damit Deutschland nie wieder Krieg führt, und als Ersatz für Kriegsschäden.</li>
+<li>Berlin-Blockade 1948–49: Die Sowjetunion sperrte die Wege nach West-Berlin, die Westalliierten antworteten mit der Luftbrücke.</li></ul>
+<div class="merk"><b>Merke:</b> Erst BRD (Mai 1949), dann DDR (Oktober 1949).</div>`},
+{t:"BRD und DDR im Vergleich",s:"Zwei Systeme",h:`
+<p>Im Kalten Krieg standen sich zwei Machtblöcke gegenüber. Die beiden deutschen Staaten gehörten zu verschiedenen Seiten.</p>
+<table><thead><tr><th></th><th>BRD</th><th>DDR</th></tr></thead><tbody>
+<tr><td>Staatsform</td><td>Demokratischer Bundesstaat</td><td>Zentralistischer Einheitsstaat</td></tr>
+<tr><td>Wirtschaft</td><td>Soziale Marktwirtschaft</td><td>Planwirtschaft (Vorbild Sowjetunion)</td></tr>
+<tr><td>Wahlen</td><td>Frei und geheim, mehrere Parteien</td><td>Einheitslisten, nicht geheim, SED hat die Macht</td></tr>
+<tr><td>Bündnis</td><td>NATO</td><td>Warschauer Pakt</td></tr>
+<tr><td>Führungsmacht</td><td>USA</td><td>Sowjetunion</td></tr></tbody></table>
+<h3>Folgen der Konfrontation</h3>
+<ul><li>Teilung der Welt in zwei Machtblöcke</li><li>Kalter Krieg</li><li>Zwei deutsche Staaten mit verschiedenen Wirtschafts- und Gesellschaftssystemen</li><li>Einbindung in verschiedene Militärbündnisse</li></ul>
+<div class="merk"><b>Kalter Krieg:</b> „kalt“, weil USA und Sowjetunion zwischen 1945 und 1989 nie direkt gegeneinander gekämpft haben.</div>`},
+{t:"Mauerbau 1961",s:"Die DDR grenzt sich ab",h:`
+<p>Am <b>13. August 1961</b> begann der Bau der Berliner Mauer. Sie stand 28 Jahre, bis zum 9. November 1989. Staatsoberhaupt war Walter Ulbricht.</p>
+<h3>Warum?</h3>
+<ul><li>Immer mehr Menschen flohen in den Westen, weil es dort wirtschaftlich aufwärts ging.</li><li>Folge: Arbeitskräftemangel in der DDR.</li><li>Die SED wollte den Sozialismus ungestört aufbauen.</li></ul>
+<h3>Zwei Namen</h3>
+<ul><li><b>„Antifaschistischer Schutzwall“ / „Friedensgrenze“:</b> DDR-Propaganda, um den Bau zu rechtfertigen.</li><li><b>„Schandmauer“:</b> Begriff aus dem Westen, um den Bau zu verurteilen.</li></ul>
+<h3>Folgen</h3>
+<ul><li>Familien und Freunde wurden getrennt.</li><li>Reisen in den Westen war verboten.</li><li>Flucht nur unter Lebensgefahr.</li><li>Viele fühlten sich wie im Gefängnis.</li><li>Wer legal ausreisen wollte, bekam Repressionen und Nachteile im Beruf.</li></ul>
+<h3>Bauphasen</h3>
+<ol><li>1961: Stacheldraht und Hohlblocksteine (Provisorium)</li><li>Ab 1962: feste Steinmauer, ca. 2 m hoch</li><li>Ab 1965: Stahlbetonplatten, Wachtürme, Beleuchtung</li><li>Ab 1975: „Grenzmauer 75“, 3,60 m hoch mit Rohr oben</li></ol>
+<div class="merk"><b>Berlin:</b> Die Mauer umschloss die drei Westsektoren. West-Berlin war eine kapitalistische Insel mitten in der DDR.</div>`},
+{t:"Grenze und Flucht",s:"Nix wie raus!",h:`
+<h3>Das Grenzsystem</h3>
+<p>Von Osten nach Westen: Hinterlandmauer, Lichttrasse, Signalzaun, Hundelaufanlagen, Beobachtungstürme, Kolonnenweg, Kontrollstreifen („Todesstreifen“), Kfz-Sperrgraben, Außenmauer.</p>
+<p>An der innerdeutschen Grenze gab es ab 1954 eine 5-km-Sperrzone, einen 500-m-Schutzstreifen und den 10-m-Kontrollstreifen. Rund 30.000 Grenzsoldaten waren dort, Minen gab es bis 1983/84.</p>
+<h3>Warum Flucht so gefährlich war</h3>
+<p>Todesschüsse, ein dichtes Netz aus Grenzposten, Überwachung durch Stasi und Volkspolizei. Die Androhung der Todesstrafe sollte Fluchten verhindern.</p>
+<div class="merk"><b>Chris Gueffroy</b> wurde im Februar 1989 an der Mauer erschossen. Er war das letzte Todesopfer des Schießbefehls.</div>
+<h3>Gründe für die Flucht</h3>
+<ul><li>Bessere Lebens- und Einkommensverhältnisse im Westen</li><li>Überwachung und Reglementierung des ganzen Lebens</li><li>Ablehnung der SED-Ideologie, Angst vor Strafe und Haft</li><li>Familienzusammenführung</li><li>Zwang zur Mitarbeit in FDJ, FDGB oder Stasi</li></ul>`},
+{t:"Die Wende 1989",s:"Gorbatschow, Flucht, Montagsdemos",h:`
+<h3>Gorbatschow</h3>
+<p>Seit 1985 Generalsekretär der KPdSU. <b>Glasnost</b> (Transparenz) und <b>Perestroika</b> (Umgestaltung) veränderten die Sowjetunion. Polen und Ungarn bekamen freie Wahlen. Die SED-Führung lehnte Reformen ab, weil sie sonst ihre Macht verloren hätte.</p>
+<h3>Erste Schritte</h3>
+<p>Ab 1988 entstanden unter dem Dach der Kirche Friedens-, Umwelt- und Menschenrechtsgruppen. Bei der Kommunalwahl im Mai 1989 wurde Wahlfälschung nachgewiesen.</p>
+<h3>Fluchtwelle</h3>
+<ul><li>Mai 1989: Ungarn baut Sperranlagen zu Österreich ab.</li><li>10. September 1989: Ungarn öffnet die Grenze.</li><li>Rund 6.000 Flüchtlinge aus der Prager Botschaft dürfen ausreisen.</li><li>3. Oktober 1989: DDR schließt die Grenze zur Tschechoslowakei.</li></ul>
+<h3>„Wir sind das Volk!“</h3>
+<p>Die Menschen wollten nicht mehr fliehen, sondern die DDR von innen verändern. Am <b>9. Oktober 1989</b> („Tag der Entscheidung“) demonstrierten 70.000 Menschen friedlich in Leipzig. Die Staatsmacht griff nicht ein, denn die Sowjetunion stand nicht mehr als Schutzmacht hinter ihr.</p>
+<div class="merk"><b>Friedliche Revolution:</b> Ein repressives System wurde durch massenhafte, gewaltfreie Proteste gestürzt.</div>`},
+{t:"Mauerfall und Einheit",s:"9.11.1989 bis 3.10.1990",h:`
+<h3>9. November 1989</h3>
+<p>Politbüro-Mitglied <b>Günter Schabowski</b> verkündete auf einer Pressekonferenz verfrüht eine neue Reiseregelung. Tausende gingen zu den Grenzübergängen, die Mauer fiel.</p>
+<h3>Warum Feiertag am 3. Oktober?</h3>
+<ul><li>Der 9. November ist auch der Tag der Reichspogromnacht 1938.</li><li>Am 9. November 1989 gab es noch zwei Staaten.</li><li>Erst am 3. Oktober 1990 trat der Einigungsvertrag in Kraft (Artikel 2 macht ihn zum Feiertag).</li></ul>
+<h3>Der 9. November in der Geschichte</h3>
+<ul><li>1918: Novemberrevolution, Scheidemann ruft die Republik aus</li><li>1923: Hitler-Putsch</li><li>1938: Reichspogromnacht</li><li>1989: Mauerfall</li></ul>
+<h3>Zusammengewachsen?</h3>
+<p>Umfrage 2014: 44 % sagen „eher nein“, 26 % „ja“, nur 4 % halten Ost und West für komplett vereinigt. 2011 lag das BIP pro Kopf im Osten bei rund 73 % des Westens. Höhere Arbeitslosigkeit, geringere Produktivität und Abwanderung junger Menschen sind Probleme.</p>
+<div class="merk"><b>„Mauer in den Köpfen“:</b> Eine Karikatur zeigt Arbeiter, die die Mauer wieder aufbauen, weil sich manche Bürger weiter abgrenzen.</div>`}
+];
+const T=[["8. Mai 1945","Kapitulation, Ende des Zweiten Weltkriegs in Europa"],["1945","Potsdamer Konferenz: vier Besatzungszonen, Berlin in vier Sektoren"],["1947","Bizone, Marshallplan"],["1948","Trizone, Währungsreform, Berlin-Blockade und Luftbrücke"],["23. Mai 1949","Grundgesetz: Gründung der BRD"],["7. Oktober 1949","Gründung der DDR"],["13. August 1961","Mauerbau beginnt"],["1985","Gorbatschow an der Macht: Glasnost und Perestroika"],["Februar 1989","Chris Gueffroy, letztes Todesopfer an der Mauer"],["10. September 1989","Ungarn öffnet die Grenze nach Österreich"],["9. Oktober 1989","70.000 demonstrieren friedlich in Leipzig"],["9. November 1989","Schabowski-Pressekonferenz, Mauerfall"],["3. Oktober 1990","Wiedervereinigung, Tag der Deutschen Einheit"]];
+const K=[["SED","Sozialistische Einheitspartei Deutschlands, hatte die alleinige Macht in der DDR"],["Stasi","Staatssicherheit, Geheimpolizei zur Überwachung der Bürger"],["Planwirtschaft","Der Staat plant Produktion, Preise und Löhne zentral (DDR)"],["Soziale Marktwirtschaft","Wirtschaftssystem der BRD: Markt plus soziale Absicherung"],["Einheitsliste","Wahlzettel ohne echte Auswahl, nur Zustimmung oder Ablehnung"],["Warschauer Pakt","Militärbündnis des Ostblocks unter Führung der Sowjetunion"],["NATO","Westliches Militärbündnis unter Führung der USA"],["Kalter Krieg","Konflikt USA gegen Sowjetunion ohne direkten Krieg (1945–1989)"],["Demontage","Abbau von Industrieanlagen nach 1945 als Reparation"],["Antifaschistischer Schutzwall","DDR-Propagandabegriff für die Berliner Mauer"],["Schandmauer","Westlicher Begriff, um die Mauer zu verurteilen"],["Todesstreifen","Gehakter Sandstreifen, auf dem jede Spur sichtbar war"],["Glasnost","Gorbatschows Politik der Offenheit und Transparenz"],["Perestroika","Gorbatschows Politik der Umgestaltung"],["Montagsdemonstration","Friedliche Proteste in Leipzig ab der Nikolaikirche, 1989"],["Friedliche Revolution","Gewaltfreier Sturz der SED-Diktatur 1989"],["Günter Schabowski","Politbüro-Mitglied, verkündete am 9.11.1989 die neue Reiseregelung"],["Walter Ulbricht","Staatsoberhaupt der DDR beim Mauerbau 1961"],["Einigungsvertrag","Vertrag zur Einheit, in Kraft seit 3. Oktober 1990"],["FDJ","Freie Deutsche Jugend, staatliche Jugendorganisation der DDR"]];
+const Q=[
+["Wann wurde die DDR gegründet?",["23. Mai 1949","7. Oktober 1949","13. August 1961","3. Oktober 1990"],1,"Die DDR wurde am 7. Oktober 1949 in der sowjetischen Besatzungszone gegründet."],
+["Wann wurde die BRD gegründet?",["8. Mai 1945","7. Oktober 1949","23. Mai 1949","1948"],2,"Mit der Verkündung des Grundgesetzes am 23. Mai 1949."],
+["Welche vier Mächte teilten Deutschland in Besatzungszonen?",["USA, Sowjetunion, Frankreich, Großbritannien","USA, Polen, Frankreich, Italien","Sowjetunion, China, USA, Großbritannien","Frankreich, Österreich, USA, Sowjetunion"],0,"Die Siegermächte des Zweiten Weltkriegs."],
+["Was ist die Trizone?",["Drei Sektoren in Berlin","Zusammenschluss der drei westlichen Zonen 1948","Drei Bundesländer der DDR","Die Grenzanlagen"],1,"Bizone (USA + GB) 1947, mit Frankreich 1948 die Trizone."],
+["Welches Bundesland gehörte NICHT zur DDR?",["Thüringen","Sachsen-Anhalt","Hessen","Mecklenburg"],2,"Hessen lag im Westen. DDR: Brandenburg, Mecklenburg, Sachsen, Sachsen-Anhalt, Thüringen."],
+["Was bedeutet Demontage?",["Wiederaufbau zerstörter Städte","Abbau und Abtransport von Industrieanlagen","Bau der Mauer","Einführung der D-Mark"],1,"Damit Deutschland keinen Krieg mehr führen kann und als Ersatz für Kriegsschäden."],
+["Welches Wirtschaftssystem hatte die DDR?",["Soziale Marktwirtschaft","Freie Marktwirtschaft","Planwirtschaft","Tauschwirtschaft"],2,"Planwirtschaft nach dem Vorbild der Sowjetunion."],
+["Zu welchem Militärbündnis gehörte die DDR?",["NATO","Warschauer Pakt","EU","UNO-Sicherheitsrat"],1,"Die BRD war in der NATO, die DDR im Warschauer Pakt."],
+["Warum hieß der Kalte Krieg „kalt“?",["Er fand im Winter statt","USA und Sowjetunion kämpften nie direkt gegeneinander","Er dauerte nur kurz","Er fand in Sibirien statt"],1,"Zwischen 1945 und 1989 kam es nie zu einem direkten militärischen Kampf."],
+["Wie liefen Wahlen in der DDR ab?",["Frei und geheim mit vielen Parteien","Mit Einheitslisten, die nur bestätigt oder abgelehnt werden konnten","Es gab gar keine Wahlen","Nur Parteimitglieder durften wählen"],1,"Keine echte Auswahl, die SED hatte die Macht."],
+["Wann begann der Mauerbau?",["13. August 1961","9. November 1961","7. Oktober 1949","1. Mai 1960"],0,"Am 13. August 1961, Staatsoberhaupt war Walter Ulbricht."],
+["Was war ein Hauptgrund für den Mauerbau?",["Schutz vor Hochwasser","Massenflucht und Arbeitskräftemangel","Ein Befehl der USA","Platzmangel in Berlin"],1,"Immer mehr Menschen flohen in den Westen, der DDR fehlten Arbeitskräfte."],
+["Wie nannte die DDR-Führung die Mauer?",["Schandmauer","Eiserner Vorhang","Antifaschistischer Schutzwall","Todesstreifen"],2,"Auch „Friedensgrenze“. „Schandmauer“ war der Begriff des Westens."],
+["Wie lange stand die Berliner Mauer?",["12 Jahre","28 Jahre","40 Jahre","45 Jahre"],1,"Vom 13. August 1961 bis zum 9. November 1989."],
+["Was war der „Todesstreifen“?",["Eine Straße für Panzer","Ein gehakter Sandstreifen, auf dem jede Spur sichtbar war","Ein Fluss an der Grenze","Ein Gefängnis"],1,"Teil des Grenzsystems zwischen Hinterlandmauer und Außenmauer."],
+["Wer war das letzte Todesopfer des Schießbefehls an der Mauer?",["Peter Fechter","Chris Gueffroy","Günter Schabowski","Walter Ulbricht"],1,"Chris Gueffroy wurde im Februar 1989 erschossen."],
+["Was bedeutet Perestroika?",["Offenheit","Umgestaltung","Wiedervereinigung","Planerfüllung"],1,"Glasnost = Transparenz/Offenheit, Perestroika = Umgestaltung."],
+["Wer leitete ab 1985 Reformen in der Sowjetunion ein?",["Stalin","Michail Gorbatschow","Erich Honecker","Helmut Kohl"],1,"Gorbatschow wurde 1985 Generalsekretär der KPdSU."],
+["Welches Land öffnete am 10. September 1989 seine Grenze nach Österreich?",["Polen","Tschechoslowakei","Ungarn","Jugoslawien"],2,"Ungarn hatte schon im Mai 1989 die Sperranlagen abgebaut."],
+["Was bedeutete die Parole „Wir sind das Volk!“?",["Die Menschen wollten fliehen","Die Bürger wollten die DDR von innen verändern","Sie forderten einen neuen Mauerbau","Sie unterstützten die SED"],1,"Eine Souveränitätserklärung der Bürger: Veränderung statt Flucht."],
+["Was geschah am 9. Oktober 1989 in Leipzig?",["Die Mauer fiel","70.000 Menschen demonstrierten friedlich","Die DDR wurde gegründet","Der Einigungsvertrag wurde unterschrieben"],1,"Der „Tag der Entscheidung“: Die Staatsmacht griff nicht ein."],
+["Wer verkündete am 9. November 1989 die neue Reiseregelung?",["Erich Honecker","Günter Schabowski","Michail Gorbatschow","Helmut Kohl"],1,"Politbüro-Mitglied Schabowski, auf einer Pressekonferenz, verfrüht."],
+["Warum ist der 9. November kein Nationalfeiertag?",["Er ist ein Sonntag","Er ist auch der Tag der Reichspogromnacht 1938","Weil die Mauer erst im Dezember fiel","Wegen eines Feiertags in Frankreich"],1,"Außerdem war Deutschland am 9.11.1989 noch nicht vereinigt."],
+["Seit wann ist Deutschland wiedervereinigt?",["9. November 1989","1. Januar 1990","3. Oktober 1990","3. Oktober 1991"],2,"Der Einigungsvertrag trat am 3. Oktober 1990 in Kraft."],
+["Warum spricht man von „Friedlicher Revolution“?",["Weil die Sowjetunion half","Weil ein repressives System durch gewaltfreie Massenproteste gestürzt wurde","Weil es einen Friedensvertrag gab","Weil die NATO eingriff"],1,"Motto der Demos: „Keine Gewalt!“"],
+["Wo bei der Wende entstanden ab 1988 Oppositionsgruppen?",["In Fabriken","Unter dem Dach der Kirche","In der Volksarmee","In der SED"],1,"Friedens-, Umwelt- und Menschenrechtsgruppen, z. B. rund um die Nikolaikirche in Leipzig."],
+["Wie viel Prozent des West-BIP pro Kopf erreichte der Osten 2011 etwa?",["50 %","73 %","95 %","110 %"],1,"Rund 73 Prozent: Es gibt bis heute Unterschiede."],
+["Welche Grenze schloss die DDR am 3. Oktober 1989?",["Zu Polen","Zur Tschechoslowakei","Zu Österreich","Zur BRD"],1,"Die DDR wollte die Abwanderung über die ČSSR stoppen."]
+];
+
+const E=[{n:"Teilung und zwei Staaten",y:"1945–1961",c:"--e1",l:[0,1]},{n:"Leben mit der Mauer",y:"1961–1988",c:"--e2",l:[2,3]},{n:"Wende und Einheit",y:"1989–1990",c:"--e3",l:[4,5]}];
+const lc=i=>E.find(e=>e.l.includes(i)).c;
+const KZ=[
+["Siegermächte teilen Deutschland 1945 in vier Zonen, Berlin in vier Sektoren.","23. Mai 1949 Gründung der BRD, 7. Oktober 1949 Gründung der DDR.","Ziele der Sieger: Demilitarisierung, Entnazifizierung, Dezentralisierung, Demontage, Demokratisierung."],
+["BRD: Demokratie, Soziale Marktwirtschaft, NATO, USA.","DDR: Einheitsstaat, Planwirtschaft, Warschauer Pakt, Sowjetunion, SED.","Kalter Krieg: kein direkter Krieg zwischen USA und Sowjetunion."],
+["13. August 1961 Mauerbau, wegen Massenflucht und Arbeitskräftemangel.","DDR sagt „Antifaschistischer Schutzwall“, der Westen „Schandmauer“.","Vier Bauphasen bis zur „Grenzmauer 75“ mit 3,60 m Höhe."],
+["Grenzsystem mit Todesstreifen, Wachtürmen und Schießbefehl.","Chris Gueffroy, Februar 1989: letztes Todesopfer an der Mauer.","Fluchtgründe: Wohlstand, Überwachung, Ideologie, Familie."],
+["Gorbatschow (ab 1985): Glasnost und Perestroika.","Fluchtwelle über Ungarn (Grenze offen am 10.9.1989) und die ČSSR.","Montagsdemos „Wir sind das Volk!“, 9.10.1989: 70.000 friedlich in Leipzig."],
+["9.11.1989: Schabowski verkündet die Reiseregelung, die Mauer fällt.","3.10.1990: Einigungsvertrag, Tag der Deutschen Einheit.","Nicht der 9.11., weil das auch der Tag der Reichspogromnacht 1938 ist."]];
+const TE=[[0,6,"--e1","Teilung und Gründung"],[6,7,"--e2","Mauerbau"],[7,12,"--e3","Wende 1989"],[12,13,"--e4","Einheit"]];
+const KEY=[4,5,6,11,12];
+const $=s=>document.querySelector(s),esc=s=>s;
+let st={done:[],best:0,view:"lektionen"};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem("ddr-app")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("ddr-app",JSON.stringify(st))}catch(e){};stats()};
+const stats=()=>{$("#s1").textContent=st.done.length+"/"+L.length;$("#s2").textContent=st.best+"/"+Q.length};
+/* wall slabs */
+{let g="",x=0,i=0;const gr=["#ffc93c","#e0413a","#5b82ff","#13a36b"];while(x<1200){const w=46;if(i===14){g+=`<text x="${x+30}" y="95" font-family="Permanent Marker" font-size="26" fill="#ffc93c">9.11.89</text>`;x+=150;i++;continue}
+g+=`<g><rect x="${x}" y="22" width="${w-3}" height="98" fill="#d9d6cf"/><rect x="${x-2}" y="14" width="${w+1}" height="12" rx="6" fill="#c4c0b7"/>${i%5===2?`<path d="M${x+6} 70q10-24 20 0t14-6" stroke="${gr[i%4]}" stroke-width="5" fill="none"/>`:""}</g>`;x+=w;i++}$("#slabs").innerHTML=g}
+function show(v){st.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==v);if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.v);if(b.dataset.v==="lektionen")grid()}});
+$("#go").onclick=()=>{const n=L.findIndex((_,i)=>!st.done.includes(i));show(n<0?"quiz":"lektionen");if(n>=0)read(n);$("nav").scrollIntoView({behavior:"smooth"})};
+function grid(){$("#lektionen").innerHTML=`<h2 class="v">Lektionen</h2><p class="lead">Sechs Lektionen in drei Epochen. Jede beginnt mit einer Kurzfassung, die du für die Klausur sicher können solltest.</p>`+E.map(e=>`<div class="era" style="--c:var(${e.c})"><h3>${e.n} <small style="font-weight:600;color:var(--mute)">${e.y}</small></h3><div class="grid">${e.l.map(i=>`<button class="lesson" data-i="${i}"><div class="num">${i+1}</div><div><strong>${L[i].t}</strong><small>${L[i].s}</small><p>${KZ[i][0]}</p><span class="tag ${st.done.includes(i)?"ok":""}">${st.done.includes(i)?"Gelesen ✓":"Noch offen"}</span></div></button>`).join("")}</div></div>`).join("")}
+function read(i){const l=L[i];$("#lektionen").innerHTML=`<div class="rd" style="--c:var(${lc(i)})"><div class="side"><button class="home" data-h="1"><span>‹ Alle Lektionen</span></button>${L.map((x,j)=>`<button data-j="${j}" class="${j===i?"on":""} ${st.done.includes(j)?"d":""}"><i>${st.done.includes(j)?"✓":j+1}</i><span>${x.t}</span></button>`).join("")}</div>
+<article><div class="kick">Lektion ${i+1} von ${L.length} · ${l.s}</div><h2>${l.t}</h2><div class="kurz"><h4>Kurz und knapp</h4><ul>${KZ[i].map(k=>`<li>${k}</li>`).join("")}</ul></div>${l.h}
+<div class="pn">${i>0?`<button class="btn g" data-j="${i-1}">‹ ${L[i-1].t}</button>`:"<span></span>"}<button class="btn" id="fin">${i<L.length-1?"Gelesen, weiter ›":"Gelesen, zum Quiz ›"}</button></div></article></div>`;
+$("#lektionen").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>read(+b.dataset.j));$("#lektionen").querySelector("[data-h]").onclick=grid;
+$("#fin").onclick=()=>{if(!st.done.includes(i))st.done.push(i);save();if(i<L.length-1)read(i+1);else{grid();show("quiz")}};$("nav").scrollIntoView()}
+$("#lektionen").addEventListener("click",e=>{const b=e.target.closest(".lesson");if(b)read(+b.dataset.i)});
+$("#zeitstrahl").innerHTML=`<h2 class="v">Zeitstrahl 1945–1990</h2><p class="lead">Die umrandeten Daten musst du auf jeden Fall auswendig können.</p>`+TE.map(([a,b,c,n])=>`<div style="--c:var(${c})"><h3 style="color:var(${c});font-size:20px">${n}</h3><div class="tl">${T.slice(a,b).map(([d,x],k)=>`<div class="ev ${KEY.includes(a+k)?"key":""}"><b>${d}</b><span>${x}</span></div>`).join("")}</div></div>`).join("");
+let ki=0,ko=[...K.keys()];
+function card(){const[a,b]=K[ko[ki]];$("#karten").innerHTML=`<div class="kc"><h2 class="v">Karteikarten</h2><div class="meta"><span>Karte ${ki+1} von ${K.length}</span><span>Leertaste dreht, Pfeile blättern</span></div><div class="kbar"><i style="width:${(ki+1)/K.length*100}%"></i></div><div class="card3" id="c3" tabindex="0"><div class="flip"><div class="face front"><span>${a}</span><small>Was bedeutet das? Tippen zum Umdrehen</small></div><div class="face back"><div>${b}</div><small>${a}</small></div></div></div><div class="row"><button class="btn g" id="kp">‹ Zurück</button><button class="btn g" id="ks">Mischen</button><button class="btn" id="kn">Weiter ›</button></div></div>`;
+const c=$("#c3");c.onclick=()=>c.classList.toggle("on");c.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();c.click()}};
+$("#kn").onclick=()=>{ki=(ki+1)%K.length;card()};$("#kp").onclick=()=>{ki=(ki-1+K.length)%K.length;card()};$("#ks").onclick=()=>{ko.sort(()=>Math.random()-.5);ki=0;card()}}
+addEventListener("keydown",e=>{if($("#karten").hidden)return;if(e.key==="ArrowRight")$("#kn")?.click();if(e.key==="ArrowLeft")$("#kp")?.click()});
+let qo=[],qi=0,sc=0,wrong=[];
+function qstart(){qo=[...Q.keys()].sort(()=>Math.random()-.5);qi=0;sc=0;wrong=[];qq()}
+function qintro(){$("#quiz").innerHTML=`<div class="q center"><h2 class="v" style="color:var(--ink)">Quiz</h2><p>${Q.length} Fragen aus deinen Arbeitsblättern, in zufälliger Reihenfolge.<br>Bestes Ergebnis bisher: <b>${st.best} von ${Q.length}</b></p><button class="btn" id="qs">Quiz starten</button></div>`;$("#qs").onclick=qstart}
+function qq(){if(qi>=qo.length)return qend();const[f,o,r,x]=Q[qo[qi]];
+$("#quiz").innerHTML=`<div class="q"><div class="meta"><span>Frage ${qi+1} von ${qo.length}</span><span>${sc} richtig</span></div><div class="kbar"><i style="width:${qi/qo.length*100}%"></i></div><h3>${f}</h3>${o.map((t,j)=>`<button class="opt" data-j="${j}"><i>${"ABCD"[j]}</i><span>${t}</span></button>`).join("")}<div id="qx"></div></div>`;
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;document.querySelectorAll(".opt").forEach(c=>{c.disabled=true;if(+c.dataset.j===r)c.classList.add("right")});if(j===r)sc++;else{b.classList.add("wrong");wrong.push(qo[qi])}
+$("#qx").innerHTML=`<p class="expl"><b>${j===r?"Richtig!":"Leider falsch."}</b> ${x}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="qn">${qi<qo.length-1?"Nächste Frage ›":"Auswertung ›"}</button></div>`;$("#qn").focus();$("#qn").onclick=()=>{qi++;qq()}})}
+function qend(){if(sc>st.best)st.best=sc;save();const p=Math.round(sc/qo.length*100);const n=p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
+$("#quiz").innerHTML=`<div class="q center"><p class="big">${sc}/${qo.length}</p><h3>${p} % · ungefähr Note ${n}</h3><p>${p>=81?"Stark, du bist gut vorbereitet!":p>=50?"Solide. Schau dir die Fehler unten nochmal an.":"Lies die Lektionen nochmal und versuch es erneut."}</p>${wrong.length?`<div class="wr"><h3>Das solltest du wiederholen</h3><ul>${wrong.map(i=>`<li><b>${Q[i][0]}</b><br>Richtig: ${Q[i][1][Q[i][2]]}</li>`).join("")}</ul></div>`:""}<div class="row"><button class="btn" id="qr">Nochmal</button>${wrong.length?'<button class="btn g" id="qw">Nur Fehler üben</button>':""}</div></div>`;
+$("#qr").onclick=qstart;if(wrong.length)$("#qw").onclick=()=>{qo=[...wrong];qi=0;sc=0;wrong=[];qq()}}
+grid();card();qintro();stats();
+const V=["lektionen","zeitstrahl","karten","quiz"],h=location.hash.slice(1);if(V.includes(h))show(h);
+addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(V.includes(v))show(v)});
+}
+</script>
+</body>
+</html>
