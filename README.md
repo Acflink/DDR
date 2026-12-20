@@ -1,6 +1,6 @@
 # DDR Lern-App
 
-Lern-App für die WSK-Klausur (2. Lehrjahr): die DDR von der Gründung 1949 bis zur Wiedervereinigung 1990.
+Lern-App im DDR-Design für die WSK-Klausur (2. Lehrjahr): die DDR von der Gründung 1949 bis zur Wiedervereinigung 1990.
 
 - 6 Lektionen mit Kurzfassung
 - Zeitstrahl nach Epochen

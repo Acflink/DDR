@@ -4,34 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DDR Lern-App</title>
-<meta name="claude:search" content="Blaue Lern-App für eine WSK-Klausur zur Geschichte der DDR von der Gründung 1949 bis zur Wiedervereinigung 1990, im Look der Berliner Mauer mit Betonplatten und Graffiti. Mit Lektionen samt Kurzfassung, Zeitstrahl nach Epochen, Karteikarten zum Umdrehen und einem Quiz mit Auswertung. Ähnlich einer Lernkarten-App.">
+<meta name="claude:search" content="Lern-App im DDR-Design (Signalrot, Plattenbau, Fernsehturm, Trabi) für eine WSK-Klausur zur Geschichte der DDR von der Gründung 1949 bis zur Wiedervereinigung 1990, im Look der Berliner Mauer mit Betonplatten und Graffiti. Mit Lektionen samt Kurzfassung, Zeitstrahl nach Epochen, Karteikarten zum Umdrehen und einem Quiz mit Auswertung. Ähnlich einer Lernkarten-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Instrument+Sans:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef2fb,#070d22);--card:light-dark(#fff,#101a3d);--ink:light-dark(#0b1633,#e8eeff);--mute:light-dark(#4d5875,#a3b0d4);--blue:light-dark(#1747e6,#5b82ff);--sky:#1747e6;--night:#0a1d66;--slab:light-dark(#d9d6cf,#3a3f4c);--slab2:light-dark(#c4c0b7,#2e333f);--soft:light-dark(#dfe7ff,#17245a);--line:light-dark(#d3dbf0,#24346b);--y:#ffc93c;--r:#e0413a;--ok:#13a36b;--e1:#1747e6;--e2:#6b7280;--e3:#e5a100;--e4:#d7372f}
+:root{color-scheme:light dark;--bg:light-dark(#e8e6e1,#151515);--card:light-dark(#fff,#222121);--ink:light-dark(#1d1d1b,#f0ede6);--mute:light-dark(#5a5853,#b3afa6);--blue:light-dark(#c8102e,#ff5a5f);--sky:#c8102e;--slab:light-dark(#cfccc4,#3d3c39);--slab2:light-dark(#b9b5ab,#2f2e2c);--soft:light-dark(#f6dcdc,#3a1d1f);--line:light-dark(#d2cfc8,#3a3936);--y:#f1b51c;--r:#c8102e;--ok:#2f8f6f;--mint:#8fc1b5;--e1:light-dark(#c8102e,#ff5a5f);--e2:light-dark(#5a5853,#9b978e);--e3:light-dark(#d49a00,#f1b51c);--e4:light-dark(#1d1d1b,#f0ede6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:900;line-height:1.05;margin:0 0 .4em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:none;letter-spacing:.01em;line-height:1.05;margin:0 0 .4em}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
 /* hero */
 .hero{background:var(--sky);color:#fff;position:relative;overflow:hidden}
-:root[data-theme=dark] .hero,.hero{background:light-dark(#1747e6,#0a1d66)}
+.hero{background:light-dark(#c8102e,#7d0a1c)}.hero h1{text-transform:uppercase;letter-spacing:.02em}.stat{background:rgba(0,0,0,.18)!important}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:34px}
 .hero h1{font-size:clamp(34px,6vw,58px);margin-bottom:10px}
-.hero p{color:#d8e2ff;margin:0 0 18px;max-width:46ch}
+.hero p{color:#fde3e3;margin:0 0 18px;max-width:46ch}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
 .stat{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 14px}
-.stat b{display:block;font:900 26px Archivo;font-stretch:80%}
-.stat small{color:#d8e2ff}
+.stat b{display:block;font:800 28px "Barlow Condensed"}
+.stat small{color:#fde3e3}
 .cta{background:var(--y);color:#111;border:0;border-radius:12px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:48px;margin-bottom:28px}
 .wall{width:100%;height:auto;display:block}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:4px solid var(--y)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto}
-nav button{flex:none;background:none;border:0;border-bottom:4px solid transparent;padding:14px 16px;font-weight:600;cursor:pointer;color:var(--mute);min-height:48px}
+nav button{flex:none;background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-4px;padding:14px 16px;font:800 19px "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em;cursor:pointer;color:var(--mute);min-height:48px}
 nav button[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
 main{padding:28px 0 70px}
 section[hidden]{display:none}
@@ -43,8 +43,8 @@ h2.v{font-size:clamp(28px,4vw,40px)}
 .era>h3::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .lesson{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:16px;cursor:pointer}
-.lesson:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(10 29 102/.12)}
-.num{background:var(--slab);border-radius:8px 8px 4px 4px;box-shadow:inset 0 6px 0 var(--slab2);height:64px;display:grid;place-items:center;font:900 30px Archivo;color:var(--c)}
+.lesson:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgb(0 0 0/.14)}
+.num{background:var(--slab);border-radius:8px 8px 4px 4px;box-shadow:inset 0 6px 0 var(--slab2);height:64px;display:grid;place-items:center;font:800 34px "Barlow Condensed";color:var(--c)}
 .lesson strong{display:block;font-size:18px;line-height:1.25}
 .lesson small{color:var(--mute)}
 .lesson p{margin:6px 0 0;font-size:15px;color:var(--mute)}
@@ -54,7 +54,7 @@ h2.v{font-size:clamp(28px,4vw,40px)}
 .rd{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
 .side{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
 .side button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer;font-size:15px;align-items:center}
-.side button i{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 14px Archivo;font-style:normal;background:var(--slab);color:var(--ink)}
+.side button i{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font:800 15px "Barlow Condensed";font-style:normal;background:var(--slab);color:var(--ink)}
 .side button.on{background:var(--soft);font-weight:600}
 .side button.d i{background:var(--ok);color:#fff}
 .side .home{color:var(--blue);font-weight:600}
@@ -65,13 +65,13 @@ article h3{font-size:22px;margin-top:1.3em}
 article ul,article ol{padding-left:1.2em}
 article li{margin:.3em 0}
 .kurz{background:var(--soft);border-radius:14px;padding:16px 20px;margin:16px 0 8px}
-.kurz h4{margin:0 0 6px;font:800 15px Archivo;text-transform:none;color:var(--blue)}
+.kurz h4{margin:0 0 6px;font:800 16px "Barlow Condensed";text-transform:none;color:var(--blue)}
 .kurz ul{margin:0}
 .merk{position:relative;background:var(--slab);border-radius:10px 10px 6px 6px;box-shadow:inset 0 8px 0 var(--slab2);padding:22px 18px 14px;margin:20px 0}
 .merk b:first-child{font-family:"Permanent Marker",cursive;font-weight:400;color:var(--r);font-size:19px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
 th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-th{color:var(--blue);font-family:Archivo;font-weight:800}
+th{color:var(--blue);font-family:"Barlow Condensed";font-weight:800;font-size:17px}
 td:first-child{font-weight:600}
 .pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px}
 .btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:600;cursor:pointer;min-height:48px}
@@ -81,7 +81,7 @@ td:first-child{font-weight:600}
 .tl::before{content:"";position:absolute;left:12px;top:4px;bottom:4px;width:6px;border-radius:3px;background:var(--c)}
 .ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}
 .ev::before{content:"";position:absolute;left:-29px;top:16px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--c)}
-.ev b{font:800 18px Archivo;font-stretch:85%;color:var(--c)}
+.ev b{font:800 20px "Barlow Condensed";color:var(--c)}
 .ev.key{border:2px solid var(--c)}
 @media(max-width:600px){.ev{grid-template-columns:1fr;gap:2px}}
 /* cards */
@@ -92,7 +92,7 @@ td:first-child{font-weight:600}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px 18px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;font-size:20px}
 .front{background:var(--slab);box-shadow:inset 0 14px 0 var(--slab2)}
 .front span{font:400 clamp(28px,5vw,42px) "Permanent Marker",cursive;color:var(--sky)}
-:root[data-theme=dark] .front span{color:#9db4ff}
+:root[data-theme=dark] .front span{color:#ff7a7e}
 .front small,.back small{margin-top:14px;font-size:14px;color:var(--mute)}
 .back{background:var(--card);border:3px solid var(--blue);transform:rotateY(180deg)}
 .kbar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0 16px}
@@ -103,12 +103,12 @@ td:first-child{font-weight:600}
 .q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);max-width:760px;margin:0 auto}
 .q h3{font-size:clamp(22px,3.5vw,30px)}
 .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:48px}
-.opt i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font:800 15px Archivo;font-style:normal;color:var(--blue)}
+.opt i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--soft);font:800 16px "Barlow Condensed";font-style:normal;color:var(--blue)}
 .opt:not(:disabled):hover{border-color:var(--blue)}
 .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
 .opt.wrong{border-color:var(--r);background:color-mix(in srgb,var(--r) 14%,var(--card))}
 .expl{margin:14px 0 0;padding:12px 16px;border-radius:10px;background:var(--soft)}
-.big{font:900 76px Archivo;font-stretch:80%;color:var(--blue);margin:0}
+.big{font:800 84px "Barlow Condensed";color:var(--blue);margin:0}
 .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
 .wr{text-align:left;margin-top:16px}
 .wr li{margin:.5em 0}
@@ -121,7 +121,7 @@ td:first-child{font-weight:600}
  <div class="wrap">
   <div>
    <h1>Die DDR: von der Gründung bis zur Einheit</h1>
-   <p>Lernen für die WSK-Klausur in vier Schritten: Lektionen lesen, Zeitstrahl merken, Karteikarten üben, Quiz bestehen.</p>
+   <p>Deutsche Demokratische Republik, 1949–1990. Lernen für die WSK-Klausur in vier Schritten: Lektionen lesen, Zeitstrahl merken, Karteikarten üben, Quiz bestehen.</p>
    <div class="stats">
     <div class="stat"><b id="s1">0/6</b><small>Lektionen gelesen</small></div>
     <div class="stat"><b id="s2">0/28</b><small>Bestes Quiz</small></div>
@@ -129,10 +129,11 @@ td:first-child{font-weight:600}
    <button class="cta" id="go">Weiter lernen</button>
   </div>
   <svg class="deco" viewBox="0 0 420 260" aria-hidden="true">
-   <g fill="#fff" opacity=".9"><rect x="180" y="40" width="70" height="12"/><rect x="176" y="52" width="78" height="10"/>
-   <g fill="#fff"><rect x="184" y="62" width="9" height="70"/><rect x="198" y="62" width="9" height="70"/><rect x="212" y="62" width="9" height="70"/><rect x="226" y="62" width="9" height="70"/><rect x="240" y="62" width="9" height="70"/></g>
-   <rect x="176" y="132" width="78" height="6"/></g>
-  </svg>
+<line x1="190" y1="10" x2="190" y2="60" stroke="#1d1d1b" stroke-width="3"/><rect x="183" y="56" width="14" height="200" fill="#e8e6e1"/><circle cx="190" cy="70" r="24" fill="#cfccc4" stroke="#1d1d1b" stroke-width="3"/><rect x="170" y="66" width="40" height="5" fill="#c8102e"/>
+<rect x="10" y="60" width="190" height="200" fill="#cfccc4"/><rect x="20" y="70" width="16" height="12" fill="#f1b51c"/><rect x="46" y="70" width="16" height="12" fill="#3d3c39"/><rect x="72" y="70" width="16" height="12" fill="#3d3c39"/><rect x="98" y="70" width="16" height="12" fill="#3d3c39"/><rect x="124" y="70" width="16" height="12" fill="#3d3c39"/><rect x="150" y="70" width="16" height="12" fill="#f1b51c"/><rect x="176" y="70" width="16" height="12" fill="#3d3c39"/><rect x="20" y="92" width="16" height="12" fill="#3d3c39"/><rect x="46" y="92" width="16" height="12" fill="#f1b51c"/><rect x="72" y="92" width="16" height="12" fill="#3d3c39"/><rect x="98" y="92" width="16" height="12" fill="#3d3c39"/><rect x="124" y="92" width="16" height="12" fill="#3d3c39"/><rect x="150" y="92" width="16" height="12" fill="#3d3c39"/><rect x="176" y="92" width="16" height="12" fill="#f1b51c"/><rect x="20" y="114" width="16" height="12" fill="#3d3c39"/><rect x="46" y="114" width="16" height="12" fill="#3d3c39"/><rect x="72" y="114" width="16" height="12" fill="#f1b51c"/><rect x="98" y="114" width="16" height="12" fill="#3d3c39"/><rect x="124" y="114" width="16" height="12" fill="#3d3c39"/><rect x="150" y="114" width="16" height="12" fill="#3d3c39"/><rect x="176" y="114" width="16" height="12" fill="#3d3c39"/><rect x="20" y="136" width="16" height="12" fill="#3d3c39"/><rect x="46" y="136" width="16" height="12" fill="#3d3c39"/><rect x="72" y="136" width="16" height="12" fill="#3d3c39"/><rect x="98" y="136" width="16" height="12" fill="#f1b51c"/><rect x="124" y="136" width="16" height="12" fill="#3d3c39"/><rect x="150" y="136" width="16" height="12" fill="#3d3c39"/><rect x="176" y="136" width="16" height="12" fill="#3d3c39"/><rect x="20" y="158" width="16" height="12" fill="#3d3c39"/><rect x="46" y="158" width="16" height="12" fill="#3d3c39"/><rect x="72" y="158" width="16" height="12" fill="#3d3c39"/><rect x="98" y="158" width="16" height="12" fill="#3d3c39"/><rect x="124" y="158" width="16" height="12" fill="#f1b51c"/><rect x="150" y="158" width="16" height="12" fill="#3d3c39"/><rect x="176" y="158" width="16" height="12" fill="#3d3c39"/><rect x="20" y="180" width="16" height="12" fill="#f1b51c"/><rect x="46" y="180" width="16" height="12" fill="#3d3c39"/><rect x="72" y="180" width="16" height="12" fill="#3d3c39"/><rect x="98" y="180" width="16" height="12" fill="#3d3c39"/><rect x="124" y="180" width="16" height="12" fill="#3d3c39"/><rect x="150" y="180" width="16" height="12" fill="#f1b51c"/><rect x="176" y="180" width="16" height="12" fill="#3d3c39"/><rect x="20" y="202" width="16" height="12" fill="#3d3c39"/><rect x="46" y="202" width="16" height="12" fill="#f1b51c"/><rect x="72" y="202" width="16" height="12" fill="#3d3c39"/><rect x="98" y="202" width="16" height="12" fill="#3d3c39"/><rect x="124" y="202" width="16" height="12" fill="#3d3c39"/><rect x="150" y="202" width="16" height="12" fill="#3d3c39"/><rect x="176" y="202" width="16" height="12" fill="#f1b51c"/><rect x="20" y="224" width="16" height="12" fill="#3d3c39"/><rect x="46" y="224" width="16" height="12" fill="#3d3c39"/><rect x="72" y="224" width="16" height="12" fill="#f1b51c"/><rect x="98" y="224" width="16" height="12" fill="#3d3c39"/><rect x="124" y="224" width="16" height="12" fill="#3d3c39"/><rect x="150" y="224" width="16" height="12" fill="#3d3c39"/><rect x="176" y="224" width="16" height="12" fill="#3d3c39"/>
+<rect x="230" y="110" width="160" height="150" fill="#b9b5ab"/><rect x="240" y="120" width="14" height="11" fill="#f1b51c"/><rect x="264" y="120" width="14" height="11" fill="#3d3c39"/><rect x="288" y="120" width="14" height="11" fill="#3d3c39"/><rect x="312" y="120" width="14" height="11" fill="#3d3c39"/><rect x="336" y="120" width="14" height="11" fill="#3d3c39"/><rect x="360" y="120" width="14" height="11" fill="#3d3c39"/><rect x="240" y="140" width="14" height="11" fill="#3d3c39"/><rect x="264" y="140" width="14" height="11" fill="#3d3c39"/><rect x="288" y="140" width="14" height="11" fill="#f1b51c"/><rect x="312" y="140" width="14" height="11" fill="#3d3c39"/><rect x="336" y="140" width="14" height="11" fill="#3d3c39"/><rect x="360" y="140" width="14" height="11" fill="#3d3c39"/><rect x="240" y="160" width="14" height="11" fill="#3d3c39"/><rect x="264" y="160" width="14" height="11" fill="#3d3c39"/><rect x="288" y="160" width="14" height="11" fill="#3d3c39"/><rect x="312" y="160" width="14" height="11" fill="#3d3c39"/><rect x="336" y="160" width="14" height="11" fill="#f1b51c"/><rect x="360" y="160" width="14" height="11" fill="#3d3c39"/><rect x="240" y="180" width="14" height="11" fill="#f1b51c"/><rect x="264" y="180" width="14" height="11" fill="#3d3c39"/><rect x="288" y="180" width="14" height="11" fill="#3d3c39"/><rect x="312" y="180" width="14" height="11" fill="#3d3c39"/><rect x="336" y="180" width="14" height="11" fill="#3d3c39"/><rect x="360" y="180" width="14" height="11" fill="#3d3c39"/><rect x="240" y="200" width="14" height="11" fill="#3d3c39"/><rect x="264" y="200" width="14" height="11" fill="#3d3c39"/><rect x="288" y="200" width="14" height="11" fill="#f1b51c"/><rect x="312" y="200" width="14" height="11" fill="#3d3c39"/><rect x="336" y="200" width="14" height="11" fill="#3d3c39"/><rect x="360" y="200" width="14" height="11" fill="#3d3c39"/><rect x="240" y="220" width="14" height="11" fill="#3d3c39"/><rect x="264" y="220" width="14" height="11" fill="#3d3c39"/><rect x="288" y="220" width="14" height="11" fill="#3d3c39"/><rect x="312" y="220" width="14" height="11" fill="#3d3c39"/><rect x="336" y="220" width="14" height="11" fill="#f1b51c"/><rect x="360" y="220" width="14" height="11" fill="#3d3c39"/>
+<rect x="300" y="226" width="66" height="22" rx="10" fill="#8fc1b5"/><rect x="312" y="214" width="38" height="16" rx="6" fill="#8fc1b5"/><circle cx="315" cy="250" r="7" fill="#1d1d1b"/><circle cx="352" cy="250" r="7" fill="#1d1d1b"/>
+</svg>
  </div>
  <svg class="wall" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
   <g id="slabs"></g>
@@ -270,7 +271,7 @@ try{st=Object.assign(st,JSON.parse(localStorage.getItem("ddr-app")||"{}"))}catch
 const save=()=>{try{localStorage.setItem("ddr-app",JSON.stringify(st))}catch(e){};stats()};
 const stats=()=>{$("#s1").textContent=st.done.length+"/"+L.length;$("#s2").textContent=st.best+"/"+Q.length};
 /* wall slabs */
-{let g="",x=0,i=0;const gr=["#ffc93c","#e0413a","#5b82ff","#13a36b"];while(x<1200){const w=46;if(i===14){g+=`<text x="${x+30}" y="95" font-family="Permanent Marker" font-size="26" fill="#ffc93c">9.11.89</text>`;x+=150;i++;continue}
+{let g="",x=0,i=0;const gr=["#f1b51c","#1d1d1b","#8fc1b5","#fff"];while(x<1200){const w=46;if(i===14){g+=`<text x="${x+30}" y="95" font-family="Permanent Marker" font-size="26" fill="#f1b51c">9.11.89</text>`;x+=150;i++;continue}
 g+=`<g><rect x="${x}" y="22" width="${w-3}" height="98" fill="#d9d6cf"/><rect x="${x-2}" y="14" width="${w+1}" height="12" rx="6" fill="#c4c0b7"/>${i%5===2?`<path d="M${x+6} 70q10-24 20 0t14-6" stroke="${gr[i%4]}" stroke-width="5" fill="none"/>`:""}</g>`;x+=w;i++}$("#slabs").innerHTML=g}
 function show(v){st.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==v);if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.v);if(b.dataset.v==="lektionen")grid()}});
