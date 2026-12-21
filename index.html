@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DDR Lern-App</title>
-<meta name="claude:search" content="Lern-App im DDR-Design (Signalrot, Plattenbau, Fernsehturm, Trabi) für eine WSK-Klausur zur Geschichte der DDR von der Gründung 1949 bis zur Wiedervereinigung 1990, im Look der Berliner Mauer mit Betonplatten und Graffiti. Mit Lektionen samt Kurzfassung, Zeitstrahl nach Epochen, Karteikarten zum Umdrehen und einem Quiz mit Auswertung. Ähnlich einer Lernkarten-App.">
+<meta name="claude:search" content="Gamifizierte Lern-App mit XP und Flucht-Route durch die Grenzanlagen, im DDR-Design (Signalrot, Plattenbau, Fernsehturm, Trabi) für eine WSK-Klausur zur Geschichte der DDR von der Gründung 1949 bis zur Wiedervereinigung 1990, im Look der Berliner Mauer mit Betonplatten und Graffiti. Mit Lektionen samt Kurzfassung, Zeitstrahl nach Epochen, Karteikarten zum Umdrehen und einem Quiz mit Auswertung. Ähnlich einer Lernkarten-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -32,11 +32,12 @@ button{font:inherit;color:inherit}
 .cta:hover{background:#a50d26}
 .deco{width:100%;height:auto;display:block}
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;scroll-margin-top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto}
 nav button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:14px 16px;font:800 19px "Barlow Condensed","Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;color:var(--mute);min-height:48px}
 nav button[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
-main{padding:28px 0 70px}
+main.wrap{padding-top:40px;padding-bottom:70px}
+main section>h2.v:first-child,main section>.q:first-child,main section>.kc:first-child,main section>.rd:first-child{margin-top:0}
 section[hidden]{display:none}
 .lead{color:var(--mute);margin:-4px 0 22px;max-width:65ch}
 h2.v{font-size:clamp(28px,4vw,40px)}
@@ -116,6 +117,7 @@ td:first-child{font-weight:600}
 .wr{text-align:left;margin-top:16px}
 .wr li{margin:.5em 0}
 .mode .num{font-size:26px}
+.lesson.quiet{background:transparent;border-style:dashed}.lesson.quiet strong{color:var(--mute)}
 .tipf{display:flex;gap:10px;flex-wrap:wrap}.tipf input{flex:1 1 200px;font:600 20px Barlow,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:48px}.tipf input:focus{outline:none;border-color:var(--blue)}.tipf input.right{border-color:var(--ok)}.tipf input.wrong{border-color:var(--r)}
 .ordl{list-style:none;padding:0;margin:16px 0}
 .ordl li{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;user-select:none}
@@ -137,6 +139,28 @@ td:first-child{font-weight:600}
 .bin h4{margin:0 0 8px;font:800 22px "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--blue)}
 .bl{display:flex;flex-wrap:wrap;gap:6px}
 .bl .chip{font-size:14px;padding:6px 10px}
+.xpbar{border-top:1px solid var(--line)}
+
+.xpbar .wrap{display:flex;align-items:center;gap:12px;padding-top:6px;padding-bottom:6px;font-size:14px;flex-wrap:wrap}
+.xs{flex:none}.xs b{color:var(--blue)}
+.xt{flex:1 1 120px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.xt i{display:block;height:100%;background:var(--y);transition:width .5s}
+.xn{flex:none;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d1b;color:#f1b51c;font:800 20px "Barlow Condensed","Arial Narrow",Arial,sans-serif;padding:10px 20px;border-radius:24px;z-index:60;animation:tst 1.6s ease forwards;pointer-events:none}
+@keyframes tst{0%{opacity:0;transform:translate(-50%,10px)}15%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.lvl{position:fixed;inset:0;background:rgb(0 0 0/.55);display:grid;place-items:center;z-index:70;padding:16px}
+.lvc{background:var(--card);border-radius:18px;padding:28px;max-width:440px;text-align:center;border-top:6px solid var(--y)}
+.lvc small{color:var(--mute);font-weight:600}.lvc h2{font-size:40px;color:var(--blue);margin:6px 0 10px}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:10px;text-align:left}
+.rt{list-style:none;padding:0;margin:0 0 24px;position:relative}
+.rt::before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:4px;background:var(--line)}
+.rt li{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:8px 0}
+.rt .dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid var(--line);font:800 18px "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--mute);z-index:1}
+.rt li.done .dot{background:var(--blue);border-color:var(--blue);color:#fff}
+.rt li.here .dot{background:var(--y);border-color:var(--y);color:#1d1d1b}
+.rt li b{font-size:18px}.rt li small{color:var(--mute)}.rt li p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.rt li:not(.done):not(.here){opacity:.6}
+.xpinfo td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.toast{animation:none}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.deco{max-width:300px;margin:0 auto}.htext{padding-bottom:0}.rd{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:4px}.side button{flex:none;width:auto}.side button span{display:none}.side .home span{display:inline}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -450,7 +474,7 @@ function read(i){const l=L[i];$("#lektionen").innerHTML=`<div class="rd" style="
 <article><div class="kick">Lektion ${i+1} von ${L.length} · ${l.s}</div><h2>${l.t}</h2><div class="kurz"><h4>Kurz und knapp</h4><ul>${KZ[i].map(k=>`<li>${k}</li>`).join("")}</ul></div>${l.h}
 <div class="pn">${i>0?`<button class="btn g" data-j="${i-1}">‹ ${L[i-1].t}</button>`:"<span></span>"}<button class="btn" id="fin">${i<L.length-1?"Gelesen, weiter ›":"Gelesen, zum Quiz ›"}</button></div></article></div>`;
 $("#lektionen").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>read(+b.dataset.j));$("#lektionen").querySelector("[data-h]").onclick=grid;
-$("#fin").onclick=()=>{if(!st.done.includes(i))st.done.push(i);save();if(i<L.length-1)read(i+1);else{grid();show("quiz")}};$("nav").scrollIntoView()}
+$("#fin").onclick=()=>{if(!st.done.includes(i)){st.done.push(i);save();addXP(25,"Lektion gelesen")}save();if(i<L.length-1)read(i+1);else{grid();show("quiz")}};$("nav").scrollIntoView()}
 $("#lektionen").addEventListener("click",e=>{const b=e.target.closest(".lesson");if(b)read(+b.dataset.i)});
 $("#zeitstrahl").innerHTML=`<h2 class="v">Zeitstrahl 1945–1990</h2><p class="lead">Die umrandeten Daten musst du auf jeden Fall auswendig können.</p>`+TE.map(([a,b,c,n])=>`<div style="--c:var(${c})"><h3 style="color:var(${c});font-size:20px">${n}</h3><div class="tl">${T.slice(a,b).map(([d,x],k)=>`<div class="ev ${KEY.includes(a+k)?"key":""}"><b>${d}</b><span>${x}</span></div>`).join("")}</div></div>`).join("");
 let ki=0,ko=[...K.keys()];
@@ -507,14 +531,15 @@ function qintro(){$("#quiz").innerHTML=`<h2 class="v">Quiz</h2><p class="lead">$
 <button class="lesson mode" data-m="dat" style="--c:var(--e3)"><div class="num">19</div><div><strong>Jahreszahlen</strong><small>${DQ.length} Fragen zu ${D.length} Daten</small><p>„Wann war das?“ und „Was geschah da?“</p><span class="tag">Bestes: ${st.bd||0}/15</span></div></button>
 <button class="lesson mode" data-m="tip" style="--c:var(--e4)"><div class="num">✎</div><div><strong>Daten eintippen</strong><small>Ohne Auswahl, die Profi-Stufe</small><p>Schreib das genaue Datum selbst, z. B. 13.8.1961.</p><span class="tag">Bestes: ${st.tip||0}/10</span></div></button>
 <button class="lesson mode" data-m="ord" style="--c:var(--e2)"><div class="num">↕</div><div><strong>Reihenfolge</strong><small>Drag and drop</small><p>Bring 5 Ereignisse in die richtige zeitliche Reihenfolge.</p><span class="tag">Geschafft: ${st.ord||0}</span></div></button>
-<button class="lesson mode" data-m="zu" style="--c:var(--e1)"><div class="num">⇄</div><div><strong>BRD oder DDR?</strong><small>Zuordnen</small><p>Zieh Begriffe auf die richtige Seite.</p><span class="tag">Bestes: ${st.zu||0}/10</span></div></button></div>`;
-$("#quiz").querySelectorAll(".mode").forEach(b=>b.onclick=()=>({mix:mixMenu,dat:()=>qstart(DQ,15,"dat"),ord:ordStart,zu:zuStart,tip:()=>tipStart()})[b.dataset.m]())}
+<button class="lesson mode" data-m="zu" style="--c:var(--e1)"><div class="num">⇄</div><div><strong>BRD oder DDR?</strong><small>Zuordnen</small><p>Zieh Begriffe auf die richtige Seite.</p><span class="tag">Bestes: ${st.zu||0}/10</span></div></button>
+<button class="lesson mode quiet" data-m="flu" style="--c:var(--e2)"><div class="num">→</div><div><strong>Flucht-Route</strong><small>${st.xp||0} XP · ${R[stIdx(st.xp||0)][1]}</small><p>Mit deinen XP durch die Grenzanlagen nach West-Berlin.</p></div></button></div>`;
+$("#quiz").querySelectorAll(".mode").forEach(b=>b.onclick=()=>({mix:mixMenu,dat:()=>qstart(DQ,15,"dat"),ord:ordStart,zu:zuStart,tip:()=>tipStart(),flu:route})[b.dataset.m]())}
 function hookBack(){const b=$("#qb");if(b)b.onclick=qintro}
 function mixMenu(){$("#quiz").innerHTML=`<div class="q center"><h3>Gemischtes Quiz</h3><p>Wie viele Fragen willst du?</p><div class="row"><button class="btn" id="q1">15 Fragen</button><button class="btn g" id="q2">30 Fragen</button><button class="btn g" id="q3">Alle ${Q.length}</button></div><div class="row">${back}</div></div>`;$("#q1").onclick=()=>qstart(Q,15,"mix");$("#q2").onclick=()=>qstart(Q,30,"mix");$("#q3").onclick=()=>qstart(Q,0,"mix");hookBack()}
 function qstart(pool,n,m){qmode=m;qo=mix(pool).slice(0,n||pool.length);qi=0;sc=0;wrong=[];qq()}
 function qq(){if(qi>=qo.length)return qend();const[f,o0,r0,x]=qo[qi];const ord=o0.length===2?[0,1]:mix([...o0.keys()]),o=ord.map(k=>o0[k]),r=ord.indexOf(r0);
 $("#quiz").innerHTML=`<div class="q"><div class="meta"><span>Frage ${qi+1} von ${qo.length}</span><span>${sc} richtig</span></div><div class="kbar"><i style="width:${qi/qo.length*100}%"></i></div><h3>${f}</h3>${o.map((t,j)=>`<button class="opt" data-j="${j}"><i>${"ABCD"[j]}</i><span>${t}</span></button>`).join("")}<div id="qx"></div></div>`;
-document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;document.querySelectorAll(".opt").forEach(c=>{c.disabled=true;if(+c.dataset.j===r)c.classList.add("right")});if(j===r)sc++;else{b.classList.add("wrong");wrong.push(qo[qi])}
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;document.querySelectorAll(".opt").forEach(c=>{c.disabled=true;if(+c.dataset.j===r)c.classList.add("right")});if(j===r)sc++;else{b.classList.add("wrong");wrong.push(qo[qi])}hit(j===r,10);
 $("#qx").innerHTML=`<p class="expl"><b>${j===r?"Richtig!":"Leider falsch."}</b> ${x}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="qn">${qi<qo.length-1?"Nächste Frage ›":"Auswertung ›"}</button></div>`;$("#qn").focus();$("#qn").onclick=()=>{qi++;qq()}})}
 const note=p=>p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
 function qend(){if(qo.length===15){if(qmode==="mix"&&sc>st.best)st.best=sc;if(qmode==="dat"&&sc>(st.bd||0))st.bd=sc}save();const p=Math.round(sc/qo.length*100);const all=qo;
@@ -533,11 +558,37 @@ let to=[],ti=0,ts=0,tw=[];
 function tipStart(list){to=list||mix(D.map((_,i)=>i)).slice(0,10);ti=0;ts=0;tw=[];tipQ()}
 function tipQ(){if(ti>=to.length)return tipEnd();const i=to[ti],w=want(i);
 $("#quiz").innerHTML=`<div class="q"><div class="meta"><span>Datum ${ti+1} von ${to.length}</span><span>${ts} richtig</span></div><div class="kbar"><i style="width:${ti/to.length*100}%"></i></div><h3>${D[i][2]}</h3><p style="color:var(--mute)">Schreib ${w.p}.</p><form id="tf" class="tipf"><input id="ti" autocomplete="off" inputmode="text" placeholder="${w.d!==undefined?"z. B. 13.8.1961":w.m!==undefined?"z. B. Mai 1989":"z. B. 1961"}" aria-label="Datum"><button class="btn">Prüfen</button></form><div id="tx"></div></div>`;
-const inp=$("#ti");inp.focus();$("#tf").onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const r=judge(i,inp.value);inp.disabled=true;$("#tf").querySelector("button").remove();inp.classList.add(r.ok?"right":"wrong");if(r.ok)ts++;else tw.push(i);
+const inp=$("#ti");inp.focus();$("#tf").onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const r=judge(i,inp.value);inp.disabled=true;$("#tf").querySelector("button").remove();inp.classList.add(r.ok?"right":"wrong");if(r.ok)ts++;else tw.push(i);if(r.ok)hit(true,20);else{hit(false);if(r.yOk)addXP(5,"Jahr richtig")}
 $("#tx").innerHTML=`<p class="expl"><b>${r.ok?"Richtig!":r.yOk?"Fast! Das Jahr stimmt.":"Leider falsch."}</b> Richtig ist: <b>${D[i][1]}</b></p><div class="row" style="justify-content:flex-end"><button class="btn" id="tn">${ti<to.length-1?"Nächstes Datum ›":"Auswertung ›"}</button></div>`;$("#tn").focus();$("#tn").onclick=()=>{ti++;tipQ()}}}
 function tipEnd(){if(to.length===10&&ts>(st.tip||0)){st.tip=ts;save()}const p=Math.round(ts/to.length*100);
 $("#quiz").innerHTML=`<div class="q center"><p class="big">${ts}/${to.length}</p><h3>${p} % · ungefähr Note ${note(p)}</h3>${tw.length?`<div class="wr"><h3>Diese Daten nochmal lernen</h3><ul>${tw.map(i=>`<li><b>${D[i][1]}</b>: ${D[i][2]}</li>`).join("")}</ul></div>`:"<p>Alle Daten sitzen!</p>"}<div class="row"><button class="btn" id="tr">Neue Runde</button>${tw.length?'<button class="btn g" id="tw">Nur Fehler üben</button>':""}${back}</div></div>`;
 $("#tr").onclick=()=>tipStart();if(tw.length)$("#tw").onclick=()=>tipStart(mix(tw));hookBack()}
+/* Gamification: XP und Flucht-Route */
+const R=[
+[0,"Ost-Berlin","Start","Du stehst in Ost-Berlin. Mit jeder richtigen Antwort sammelst du XP und arbeitest dich Station für Station durch die Grenzanlagen."],
+[120,"Hinterlandmauer","1. Hindernis","Die Hinterlandmauer war die innere Sperrmauer. Sie riegelte den Grenzstreifen optisch zur Ostseite ab."],
+[290,"Lichttrasse","2. Hindernis","Leistungsstarke Peitschenleuchten machten den Grenzstreifen nachts taghell. Niemand sollte im Dunkeln unbemerkt bleiben."],
+[500,"Signalzaun","3. Hindernis","Ein Metallgitterzaun mit Kontakten: Bei Berührung löste er in den Wachtürmen stillen Alarm aus."],
+[770,"Hundelaufanlage","4. Hindernis","An Laufleinen geführte Wachhunde blockierten bestimmte Abschnitte des Grenzstreifens."],
+[1080,"Beobachtungsturm","5. Hindernis","Massive Betontürme wie BT-11 oder BT-9 sorgten für lückenlose Überwachung durch die Grenzsoldaten."],
+[1450,"Kolonnenweg","6. Hindernis","Eine betonierte Straße für die schnellen Patrouillenfahrzeuge der DDR-Grenzsoldaten."],
+[1880,"Kontrollstreifen","7. Hindernis","Der „Todesstreifen“: feinster gehakter Sand, auf dem jede Spur und jeder Fußabdruck sofort sichtbar war."],
+[2370,"Kfz-Sperrgraben","8. Hindernis","Ein tiefer Graben, der Durchbrüche mit schweren Fahrzeugen oder Lastwagen verhindern sollte."],
+[2900,"Außenmauer","9. Hindernis","Die „Grenzmauer 75“: 3,60 m hohe Betonsegmente, oben mit einem glatten Rohr, damit niemand Halt fand."],
+[3500,"West-Berlin","Ziel","Geschafft! Du hast alle Stationen gemeistert und bist bereit für die Klausur."]];
+const stIdx=x=>R.reduce((a,r,i)=>x>=r[0]?i:a,0);
+let streak=0;
+function xpBar(){}
+let tq=0;function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;d.style.bottom=(24+(tq%3)*54)+"px";tq++;document.body.appendChild(d);setTimeout(()=>{d.remove();tq--},1600)}
+function addXP(n,why){if(n<=0)return;const before=stIdx(st.xp||0);st.xp=(st.xp||0)+n;save();toast(`+${n} XP${why?" · "+why:""}`);const after=stIdx(st.xp);if(after>before)levelUp(after)}
+function hit(ok,base){if(ok){streak++;addXP(base+(streak%3===0?5:0),streak%3===0?`Serie ×${streak}`:"")}else streak=0}
+function levelUp(i){const r=R[i];const o=document.createElement("div");o.className="lvl";o.innerHTML=`<div class="lvc" role="dialog" aria-modal="true"><small>${i===10?"Ziel erreicht":"Station "+i+" überwunden"}</small><h2>${r[1]}</h2><p>${r[3]}</p>${i===10?'<p class="note">In Wirklichkeit war jede Flucht lebensgefährlich. Viele Menschen starben an der Grenze, zuletzt Chris Gueffroy im Februar 1989.</p>':""}<button class="btn" id="lvok">Weiter</button></div>`;document.body.appendChild(o);const b=o.querySelector("#lvok");b.focus();b.onclick=()=>o.remove()}
+function route(){const x=st.xp||0,i=stIdx(x);
+$("#quiz").innerHTML=`<h2 class="v">Deine Flucht-Route</h2><p class="lead">Jede richtige Antwort bringt dich näher an West-Berlin. Du hast <b>${x} XP</b> und stehst an Station ${i} von 10.</p>
+<ol class="rt">${R.map((r,k)=>`<li class="${k<i?"done":k===i?"here":""}"><span class="dot">${k===10?"★":k}</span><div><b>${r[1]}</b> <small>${r[2]} · ab ${r[0]} XP</small>${k<=i?`<p>${r[3]}</p>`:""}</div></li>`).join("")}</ol>
+<div class="xpinfo"><h3>So bekommst du XP</h3><table><tbody><tr><td>Lektion zum ersten Mal gelesen</td><td>+25</td></tr><tr><td>Richtige Quizfrage</td><td>+10</td></tr><tr><td>Jahreszahlen-Frage richtig</td><td>+10</td></tr><tr><td>Datum richtig eingetippt</td><td>+20 (nur Jahr richtig: +5)</td></tr><tr><td>Reihenfolge komplett richtig</td><td>+30 (sonst +4 je richtiger Platz)</td></tr><tr><td>BRD oder DDR: je richtiger Begriff</td><td>+3</td></tr><tr><td>Jede 3. richtige Antwort in Folge</td><td>+5 Bonus</td></tr></tbody></table>
+<p class="note">Spielerisch gedacht. In Wirklichkeit war jede Flucht lebensgefährlich, viele Menschen starben an der Grenze.</p><div class="row" style="justify-content:flex-start"><button class="btn" id="rgo">‹ Übungsauswahl</button><button class="btn g" id="rreset">XP zurücksetzen</button></div></div>`;
+$("#rgo").onclick=qintro;const rr=$("#rreset");rr.onclick=()=>{if(rr.dataset.c){st.xp=0;save();xpBar();route()}else{rr.dataset.c=1;rr.textContent="Wirklich zurücksetzen?"}}}
 /* Drag and drop: Reihenfolge */
 function dragList(list,onMove){let drag=null;
 list.addEventListener("pointerdown",e=>{const h=e.target.closest(".hd");if(!h)return;drag=h.closest("li");drag.classList.add("drag");h.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -549,7 +600,7 @@ function ordStart(){const pick=[];const pool=mix(D.map((_,i)=>i));for(const i of
 $("#quiz").innerHTML=`<div class="q"><h3>Bring die Ereignisse in die richtige Reihenfolge</h3><p class="center" style="text-align:left">Ganz oben das früheste. Zieh am Griff ≡ oder nutz die Pfeile.</p><ol class="ordl" id="ol">${mix(pick).map(i=>`<li data-i="${i}"><span class="hd" aria-hidden="true">≡</span><span class="tx">${D[i][2]}<em></em></span><span class="mv"><button data-mv="u" aria-label="nach oben">▲</button><button data-mv="d" aria-label="nach unten">▼</button></span></li>`).join("")}</ol><div id="ox"></div><div class="row"><button class="btn" id="oc">Prüfen</button>${back}</div></div>`;
 dragList($("#ol"));$("#oc").onclick=ordCheck;hookBack()}
 function ordCheck(){const lis=[...$("#ol").children],cor=[...ordSet].sort((a,b)=>D[a][0]-D[b][0]);let ok=0;lis.forEach((li,k)=>{const i=+li.dataset.i;const good=i===cor[k];if(good)ok++;li.classList.toggle("right",good);li.classList.toggle("wrong",!good);li.querySelector("em").textContent=" · "+D[i][1]});
-if(ok===5){st.ord=(st.ord||0)+1;save()}
+if(ok===5){st.ord=(st.ord||0)+1;save()}addXP(ok===5?30:ok*4,ok===5?"Reihenfolge perfekt":"");
 $("#ox").innerHTML=`<p class="expl"><b>${ok===5?"Perfekt, alles richtig!":ok+" von 5 an der richtigen Stelle."}</b> ${ok===5?"":"Richtig wäre: "+cor.map(i=>D[i][1]+" "+D[i][2]).join(" → ")}</p>`;$("#oc").textContent="Neue Runde";$("#oc").onclick=ordStart}
 /* Zuordnen BRD / DDR */
 let zuSet=[],zuSel=null;
@@ -564,9 +615,10 @@ q.addEventListener("click",e=>{const b=e.target.closest(".bin");if(b&&zuSel){b.q
 $("#zc").onclick=zuCheck;hookBack()}
 function zuCheck(){const left=$("#zp").children.length;if(left){$("#zx").innerHTML=`<p class="expl">Noch ${left} Begriff${left>1?"e":""} übrig. Ordne erst alle zu.</p>`;return}let ok=0;
 document.querySelectorAll(".bin").forEach(b=>b.querySelectorAll(".chip").forEach(c=>{const g=Z[+c.dataset.i][1]===b.dataset.b;if(g)ok++;c.classList.add(g?"right":"wrong");c.disabled=true}));
-if(ok>(st.zu||0)){st.zu=ok;save()}
+if(ok>(st.zu||0)){st.zu=ok;save()}addXP(ok*3,"Zuordnen");
 $("#zx").innerHTML=`<p class="expl"><b>${ok} von 10 richtig.</b> ${ok===10?"Super!":"Die roten Begriffe gehören auf die andere Seite."}</p>`;$("#zc").textContent="Neue Runde";$("#zc").onclick=zuStart}
-grid();card();qintro();stats();
+grid();card();qintro();stats();xpBar();
+
 const V=["lektionen","zeitstrahl","karten","quiz"],h=location.hash.slice(1);if(V.includes(h))show(h);
 addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(V.includes(v))show(v)});
 }
