@@ -128,7 +128,7 @@ td:first-child{font-weight:600}
    <p>1949 bis 1990 in sechs Lektionen. Lesen, Zeitstrahl merken, Karteikarten üben, Quiz bestehen.</p>
    <div class="stats">
     <div class="stat"><b id="s1">0/6</b><small>Lektionen gelesen</small></div>
-    <div class="stat"><b id="s2">0/28</b><small>Bestes Quiz</small></div>
+    <div class="stat"><b id="s2">0/15</b><small>Bestes Quiz</small></div>
    </div>
    <button class="cta" id="go">Weiter lernen</button>
   </div>
@@ -264,7 +264,88 @@ const Q=[
 ["Warum spricht man von „Friedlicher Revolution“?",["Weil die Sowjetunion half","Weil ein repressives System durch gewaltfreie Massenproteste gestürzt wurde","Weil es einen Friedensvertrag gab","Weil die NATO eingriff"],1,"Motto der Demos: „Keine Gewalt!“"],
 ["Wo bei der Wende entstanden ab 1988 Oppositionsgruppen?",["In Fabriken","Unter dem Dach der Kirche","In der Volksarmee","In der SED"],1,"Friedens-, Umwelt- und Menschenrechtsgruppen, z. B. rund um die Nikolaikirche in Leipzig."],
 ["Wie viel Prozent des West-BIP pro Kopf erreichte der Osten 2011 etwa?",["50 %","73 %","95 %","110 %"],1,"Rund 73 Prozent: Es gibt bis heute Unterschiede."],
-["Welche Grenze schloss die DDR am 3. Oktober 1989?",["Zu Polen","Zur Tschechoslowakei","Zu Österreich","Zur BRD"],1,"Die DDR wollte die Abwanderung über die ČSSR stoppen."]
+["Welche Grenze schloss die DDR am 3. Oktober 1989?",["Zu Polen","Zur Tschechoslowakei","Zu Österreich","Zur BRD"],1,"Die DDR wollte die Abwanderung über die ČSSR stoppen."],
+["Was bedeutet die Abkürzung DDR?",["Deutsche Demokratische Republik","Deutscher Demokratischer Rat","Deutsche Diktatorische Republik","Demokratisches Deutsches Reich"],0,"Die DDR war trotz des Namens keine Demokratie, sondern eine SED-Diktatur."],
+["Was bedeutet die Abkürzung SED?",["Soziale Einheit Deutschlands","Sozialistische Einheitspartei Deutschlands","Staatliche Entwicklungsdirektion","Sozialdemokratische Einheitsfront"],1,"Die SED beanspruchte die alleinige Regierungsgewalt in der DDR."],
+["Was war die Stasi?",["Die Armee der DDR","Die Staatssicherheit, eine Geheimpolizei","Eine Jugendorganisation","Die Gewerkschaft der DDR"],1,"Die Stasi überwachte die Bürger, zusammen mit der Volkspolizei."],
+["Wofür stand die FDJ?",["Freie Deutsche Jugend","Freier Deutscher Journalismus","Föderation Deutscher Jugendlicher","Freie Demokratische Jugend"],0,"Die FDJ war die staatliche Jugendorganisation der DDR."],
+["Wofür stand der FDGB?",["Freier Deutscher Gewerkschaftsbund","Föderaler Deutscher Grenzbund","Freie Deutsche Gesellschaft für Bildung","Freier Demokratischer Grenzbezirk"],0,"Die Aufforderung zur Mitarbeit in FDJ oder FDGB war ein Fluchtgrund."],
+["Wann kapitulierte die deutsche Wehrmacht?",["8. Mai 1945","1. September 1939","23. Mai 1949","9. November 1938"],0,"Danach teilten die Siegermächte Deutschland auf."],
+["Auf welcher Konferenz wurde 1945 über Deutschland entschieden?",["Londoner Konferenz","Potsdamer Konferenz","Wiener Kongress","Konferenz von Jalta 1949"],1,"In Potsdam wurden die Besatzungszonen und die Grundsätze festgelegt."],
+["Welche Zonen bildeten 1947 die Bizone?",["Amerikanische und britische","Französische und britische","Sowjetische und amerikanische","Französische und sowjetische"],0,"1948 kam die französische Zone dazu, das war die Trizone."],
+["Was beschloss die Londoner Sechsmächtekonferenz 1948?",["Den Mauerbau","Eine gemeinsame Politik der Westmächte und einen Weststaat","Die Wiedervereinigung","Den Warschauer Pakt"],1,"Daraus folgten Währungsreform, Verfassung und verfassungsgebende Versammlung."],
+["Welche Reform gab es 1948 in den Westzonen?",["Bodenreform","Währungsreform","Schulreform","Rentenreform"],1,"Die Währungsreform war ein Schritt zur Gründung des Weststaats."],
+["Wie reagierten die Westalliierten auf die Berlin-Blockade?",["Mit einem Krieg","Mit der Luftbrücke","Mit dem Mauerbau","Mit einem Handelsembargo"],1,"West-Berlin wurde 1948–49 aus der Luft versorgt."],
+["Welches Programm sollte Europa nach dem Krieg wirtschaftlich helfen?",["Marshallplan","Fünfjahresplan","Morgenthau-Plan","Schumanplan"],0,"Den Marshallplan kündigten die USA 1947 an."],
+["Mit welchem Dokument wurde die BRD gegründet?",["Einigungsvertrag","Grundgesetz","Potsdamer Abkommen","Weimarer Verfassung"],1,"Das Grundgesetz wurde am 23. Mai 1949 verkündet."],
+["Die DDR wurde gegründet als ...",["Antwort auf die Gründung der BRD","Folge des Mauerfalls","Teil der NATO","Ergebnis freier Wahlen"],0,"Erst entstand im Mai 1949 die BRD, im Oktober folgte die DDR."],
+["Welches dieser Länder gehörte zur DDR?",["Bayern","Niedersachsen","Brandenburg","Schleswig-Holstein"],2,"DDR: Brandenburg, Mecklenburg, Sachsen, Sachsen-Anhalt, Thüringen."],
+["Welches dieser Länder gehörte zur DDR?",["Hessen","Thüringen","Saarland","Rheinland-Pfalz"],1,"Thüringen lag im Süden der DDR."],
+["Welche Stadt lag in der DDR?",["Frankfurt am Main","Göttingen","Weimar","Passau"],2,"Weimar, Gera, Görlitz, Plauen, Wittenberg und Frankfurt/Oder lagen in der DDR."],
+["Welche Stadt lag NICHT in der DDR?",["Görlitz","Plauen","Wolfsburg","Gera"],2,"Wolfsburg liegt in Niedersachsen, also im Westen."],
+["Welches „D“ gehört NICHT zu den Potsdamer Grundsätzen?",["Demilitarisierung","Entnazifizierung","Digitalisierung","Dezentralisierung"],2,"Die 5 D: Demilitarisierung, Entnazifizierung, Dezentralisierung, Demontage, Demokratisierung."],
+["Welchen Status hatte Berlin nach 1945?",["Es gehörte nur zur Sowjetzone","Sonderstatus, von allen vier Mächten besetzt","Es wurde neutral wie die Schweiz","Es gehörte zu Frankreich"],1,"Berlin wurde in vier Sektoren aufgeteilt."],
+["Welche Industrie wurde bei der Demontage vor allem abgebaut?",["Landwirtschaft","Schwer- und Rüstungsindustrie","Tourismus","Textilindustrie"],1,"Deutschland sollte nie wieder Krieg führen können."],
+["Wie war die Staatsform der BRD?",["Zentralistischer Einheitsstaat","Demokratischer Bundesstaat","Monarchie","Militärdiktatur"],1,"Die DDR war dagegen ein zentralistischer Einheitsstaat."],
+["Welches Wirtschaftssystem hatte die BRD?",["Planwirtschaft","Soziale Marktwirtschaft","Kommunismus","Feudalismus"],1,"Die DDR hatte eine Planwirtschaft nach sowjetischem Vorbild."],
+["Zu welchem Bündnis gehörte die BRD?",["Warschauer Pakt","NATO","Ostblock","Comecon"],1,"Die BRD war in der NATO unter Führung der USA."],
+["Was ist KEINE Folge der Ost-West-Konfrontation?",["Teilung der Welt in zwei Blöcke","Zwei deutsche Staaten","Gemeinsame deutsche Armee","Einbindung in verschiedene Bündnisse"],2,"Beide Staaten waren in gegnerische Militärbündnisse eingebunden."],
+["Wer hatte in der DDR die Macht?",["Mehrere gleichberechtigte Parteien","Die SED","Der Bundestag","Die Kirchen"],1,"Die SED beanspruchte von Anfang an die alleinige Regierungsgewalt."],
+["Wer war Staatsoberhaupt der DDR beim Mauerbau?",["Erich Honecker","Walter Ulbricht","Konrad Adenauer","Günter Schabowski"],1,"Walter Ulbricht war 1961 an der Spitze der DDR."],
+["Was beschreibt der Begriff „Arbeitskräftemangel“ in der DDR vor 1961?",["Zu viele Arbeitslose","Zu wenige Arbeiter, weil viele in den Westen gingen","Streiks in den Fabriken","Zu viele Ausländer"],1,"Darum war die Massenflucht für die DDR so gefährlich."],
+["Warum nannte die DDR die Mauer „Friedensgrenze“?",["Weil sie im Westen gebaut wurde","Um den Bau zu rechtfertigen","Weil dort nie geschossen wurde","Weil die UNO es so wollte"],1,"Die DDR behauptete, sich vor dem Westen zu schützen."],
+["Welche Folge hatte der Mauerbau NICHT?",["Familien wurden getrennt","Reisen in den Westen wurde frei","Flucht nur unter Lebensgefahr","Viele fühlten sich wie im Gefängnis"],1,"Gerade das Gegenteil: Reisen in den Westen war verboten."],
+["Was passierte mit Menschen, die legal aus der DDR ausreisen wollten?",["Sie bekamen eine Belohnung","Sie hatten Repressionen und Nachteile im Beruf","Sie durften sofort gehen","Sie wurden befördert"],1,"Ausreiseanträge wurden bestraft."],
+["Woraus bestand die Mauer am 13. August 1961 zuerst?",["Stahlbetonplatten","Stacheldraht und Hohlblocksteine","Holzzäune","Wassergräben"],1,"Das war das Provisorium, die 1. Generation."],
+["Wie hoch war die „Grenzmauer 75“?",["1,50 m","2 m","3,60 m","6 m"],2,"Oben war ein glattes Rohr, damit man sich nicht festhalten konnte."],
+["Ab wann wurde die „Grenzmauer 75“ gebaut?",["1961","1965","1975","1985"],2,"Das war die 4. und letzte Generation der Mauer."],
+["Was ist eine Hinterlandmauer?",["Die Mauer zum Westen hin","Die innere Sperrmauer auf der Ostseite","Eine Mauer um Ost-Berlin","Eine Mauer an der Ostsee"],1,"Sie lag auf der Ostseite des Grenzstreifens."],
+["Wozu diente der Kfz-Sperrgraben?",["Als Fluss für Boote","Um Durchbrüche mit Fahrzeugen zu verhindern","Für Wasser im Sommer","Als Parkplatz der Soldaten"],1,"Er stoppte Fluchtversuche mit Autos oder Lastwagen."],
+["Was war der Kolonnenweg?",["Eine Straße für Grenzpatrouillen","Ein Weg für Touristen","Ein Fluchttunnel","Eine Autobahn nach West-Berlin"],0,"Darauf fuhren die Fahrzeuge der Grenzsoldaten."],
+["Wie viele Grenzsoldaten waren an der innerdeutschen Grenze etwa stationiert?",["3.000","30.000","300.000","3 Millionen"],1,"Rund 30.000 Grenzsoldaten bewachten die Grenze."],
+["Wie breit war die Sperrzone an der innerdeutschen Grenze?",["500 Meter","5 Kilometer","50 Kilometer","10 Meter"],1,"Dazu kamen ein 500-m-Schutzstreifen und der 10-m-Kontrollstreifen."],
+["Welche Seite von Berlin umschloss die Mauer?",["Die drei Westsektoren","Den sowjetischen Sektor","Nur den Flughafen","Ganz Brandenburg"],0,"West-Berlin war eine Insel mitten in der DDR."],
+["Warum war West-Berlin der DDR-Führung ein „Dorn im Auge“?",["Es war eine kapitalistische Insel mitten in der DDR","Es war zu klein","Es gehörte zu Polen","Dort lebten keine Menschen"],0,"Mitten im kommunistischen Machtbereich lag ein Stück Westen."],
+["Was war ein Grund, aus der DDR zu fliehen?",["Mehr Überwachung im Westen","Wunsch nach besseren Lebensverhältnissen","Bessere Planwirtschaft im Westen","Pflicht zur FDJ im Westen"],1,"Weitere Gründe: Überwachung, Ideologie, Familie."],
+["Was war der Schießbefehl?",["Ein Jagdgesetz","Der Befehl, auf Flüchtlinge an der Grenze zu schießen","Ein Befehl der NATO","Ein Sportwettbewerb"],1,"Chris Gueffroy war im Februar 1989 sein letztes Todesopfer."],
+["Wie alt war Chris Gueffroy, als er erschossen wurde?",["16","20","35","50"],1,"Der Film „Das kurze Leben des Chris Gueffroy“ erzählt seine Geschichte."],
+["Was war die KPdSU?",["Die Kommunistische Partei der Sowjetunion","Die Polizei der DDR","Ein westdeutsches Parlament","Die Kirche in Polen"],0,"Gorbatschow wurde 1985 ihr Generalsekretär."],
+["Was bedeutet Glasnost?",["Umgestaltung","Offenheit und Transparenz","Wiedervereinigung","Planwirtschaft"],1,"Perestroika bedeutet dagegen Umgestaltung."],
+["Welche Länder führten 1989 als erste freie Wahlen ein?",["Polen und Ungarn","DDR und ČSSR","Rumänien und Bulgarien","Sowjetunion und China"],0,"Das gab den DDR-Bürgern Hoffnung."],
+["Wie reagierte die SED-Führung auf Gorbatschows Reformen?",["Sie übernahm sie sofort","Sie verweigerte jede Reform","Sie trat zurück","Sie bat die NATO um Hilfe"],1,"Reformen hätten das Ende der SED-Herrschaft bedeutet."],
+["Unter wessen Dach bildeten sich ab 1988 Oppositionsgruppen?",["Der Kirche","Der Stasi","Der Volksarmee","Der FDJ"],0,"Friedens-, Umwelt- und Menschenrechtsgruppen."],
+["Was wurde bei der Kommunalwahl im Mai 1989 nachgewiesen?",["Eine Rekordbeteiligung","Wahlfälschung","Ein Sieg der Opposition","Briefwahl"],1,"Das Vertrauen in den Staat sank weiter."],
+["Welche Niederschlagung von Protesten begrüßte die SED im Juni 1989?",["In Peking (Platz des Himmlischen Friedens)","In Warschau","In Prag 1968","In Budapest"],0,"Viele DDR-Bürger befürchteten eine „chinesische Lösung“."],
+["Wann baute Ungarn die Sperranlagen zu Österreich ab?",["Mai 1989","Mai 1961","Oktober 1990","Januar 1988"],0,"Am 10. September 1989 wurde die Grenze dann ganz geöffnet."],
+["Wie viele DDR-Flüchtlinge durften nach Verhandlungen aus der Prager Botschaft ausreisen?",["Etwa 600","Etwa 6.000","Etwa 60.000","Etwa 600.000"],1,"Rund 6.000 Flüchtlinge durften in die Bundesrepublik."],
+["Was zeigt die Karikatur zur Fluchtwelle mit den Buchstaben „DDR“?",["Die DDR wird stärker","Das „D“ löst sich auf, weil alle nach Westen rennen","Die DDR baut eine neue Mauer","Die DDR feiert Geburtstag"],1,"Je mehr Menschen gehen, desto mehr zerfällt der Staat."],
+["Welche Stadt war das Zentrum der Montagsdemonstrationen?",["Dresden","Leipzig","Rostock","Ost-Berlin"],1,"Die Demos begannen an der Nikolaikirche."],
+["Welche Kirche ist mit den Leipziger Montagsdemos verbunden?",["Frauenkirche","Nikolaikirche","Kölner Dom","Thomaskirche"],1,"Von dort zogen die Friedensgebete auf die Straße."],
+["Mit welcher Parole forderten Demonstranten Gewaltlosigkeit?",["„Keine Gewalt!“","„Nie wieder Krieg!“","„Alle Macht der SED!“","„Freiheit für Berlin!“"],0,"Zusammen mit „Wir sind das Volk!“."],
+["Was forderten die neuen Bewegungen 1989?",["Mehr Planwirtschaft","Freie Wahlen und Bürgerrechte","Einen neuen Mauerbau","Den Austritt aus der UNO"],1,"Außerdem Reformen und einen Dialog mit der SED."],
+["Was drohte ein Leserbrief in der Leipziger Volkszeitung den Demonstranten an?",["Freibier","Gewalt, „wenn es sein muss, mit der Waffe in der Hand“","Eine Reise in den Westen","Mehr Urlaub"],1,"Die Staatsführung wollte den Menschen Angst machen."],
+["Warum griff die Staatsmacht am 9. Oktober 1989 nicht ein?",["Die Polizei hatte frei","Die Sowjetunion stand nicht mehr als Schutzmacht dahinter","Es regnete","Die NATO verbot es"],1,"Ohne Rückendeckung aus Moskau war Gewalt gegen 70.000 Menschen zu riskant."],
+["Wem gehörte Günter Schabowski an?",["Dem SED-Politbüro","Dem Bundestag","Der Opposition","Der Kirche"],0,"Er verkündete am 9.11.1989 die neue Reiseregelung."],
+["Was war der Fehler bei Schabowskis Pressekonferenz?",["Er sprach Englisch","Er verkündete die Reiseregelung verfrüht","Er trat zurück","Er vergaß das Datum"],1,"Er sagte, sie gelte „sofort, unverzüglich“."],
+["Welches Ereignis fand am 9. November 1918 statt?",["Mauerfall","Ausrufung der Republik (Novemberrevolution)","Hitler-Putsch","Reichspogromnacht"],1,"Philipp Scheidemann rief die „Deutsche Republik“ aus."],
+["Was geschah am 9. November 1923?",["Hitler-Putsch in München","Gründung der DDR","Kapitulation","Währungsreform"],0,"Der Putsch scheiterte."],
+["Was geschah am 9. November 1938?",["Reichspogromnacht","Mauerbau","Gründung der BRD","Kriegsende"],0,"Darum wurde der 9. November kein Nationalfeiertag."],
+["Welcher Artikel des Einigungsvertrags macht den 3. Oktober zum Feiertag?",["Artikel 1","Artikel 2","Artikel 20","Artikel 146"],1,"Artikel 2 des Einigungsvertrags."],
+["Wie viele Prozent meinten 2014, Ost und West seien komplett vereinigt?",["4 %","26 %","44 %","73 %"],0,"44 % sagten eher nein, 26 % ja, nur 4 % komplett."],
+["Was zeigt die Karikatur mit den Bauarbeitern an der Mauer?",["Den Mauerbau 1961","Die „Mauer in den Köpfen“ nach der Einheit","Einen Neubau in Berlin","Den Abriss des Palasts der Republik"],1,"Manche grenzen sich auch nach 1990 noch ab."],
+["Welches Problem gab es nach der Einheit im Osten besonders?",["Zu wenig Wohnraum im Westen","Höhere Arbeitslosigkeit und Abwanderung junger Menschen","Zu viele Fabriken","Zu hohe Löhne"],1,"Die Produktivität war geringer, viele junge Leute zogen in den Westen."],
+["Wie lange war Deutschland geteilt (Staatsgründungen bis Einheit)?",["Etwa 20 Jahre","Etwa 41 Jahre","Etwa 60 Jahre","Etwa 12 Jahre"],1,"Von 1949 bis 1990 gab es zwei deutsche Staaten."],
+["Richtig oder falsch: Am 9. November 1989 war Deutschland wiedervereinigt.",["Richtig","Falsch"],1,"Falsch. Die Einheit kam erst am 3. Oktober 1990."],
+["Richtig oder falsch: In der DDR gab es freie und geheime Wahlen.",["Richtig","Falsch"],1,"Falsch. Es gab Einheitslisten ohne echte Auswahl."],
+["Richtig oder falsch: Die BRD wurde vor der DDR gegründet.",["Richtig","Falsch"],0,"Richtig. BRD im Mai, DDR im Oktober 1949."],
+["Richtig oder falsch: Im Kalten Krieg kämpften USA und Sowjetunion direkt gegeneinander.",["Richtig","Falsch"],1,"Falsch. Darum heißt er „kalt“."],
+["Richtig oder falsch: Die Friedliche Revolution 1989 kam ohne Gewalt der Demonstranten aus.",["Richtig","Falsch"],0,"Richtig. Das Motto war „Keine Gewalt!“."],
+["Richtig oder falsch: Die Berliner Mauer stand 28 Jahre.",["Richtig","Falsch"],0,"Richtig. Von 1961 bis 1989."],
+["Richtig oder falsch: Ungarn schloss 1989 seine Grenze zu Österreich.",["Richtig","Falsch"],1,"Falsch. Ungarn öffnete sie am 10. September 1989."],
+["Bring in die richtige Reihenfolge: Was kam ZUERST?",["Mauerbau","Gründung der DDR","Mauerfall","Montagsdemo am 9.10.1989"],1,"Reihenfolge: DDR 1949, Mauerbau 1961, 9.10.1989, Mauerfall 9.11.1989."],
+["Bring in die richtige Reihenfolge: Was kam ZULETZT?",["Grenzöffnung Ungarn","Schabowskis Pressekonferenz","Tag der Deutschen Einheit","Leipziger Demo am 9.10."],2,"Der 3. Oktober 1990 war der Schlusspunkt."],
+["Welches Ereignis gehört ins Jahr 1961?",["Gründung der DDR","Bau der Berliner Mauer","Gorbatschow kommt an die Macht","Einigungsvertrag"],1,"Am 13. August 1961 begann der Mauerbau."],
+["Welches Ereignis gehört ins Jahr 1985?",["Gorbatschow wird Generalsekretär der KPdSU","Mauerfall","Währungsreform","Bau der Grenzmauer 75"],0,"Damit begann die Reformpolitik in der Sowjetunion."]
 ];
 
 const E=[{n:"Teilung und zwei Staaten",y:"1945–1961",c:"--e1",l:[0,1]},{n:"Leben mit der Mauer",y:"1961–1988",c:"--e2",l:[2,3]},{n:"Wende und Einheit",y:"1989–1990",c:"--e3",l:[4,5]}];
@@ -282,7 +363,7 @@ const $=s=>document.querySelector(s),esc=s=>s;
 let st={done:[],best:0,view:"lektionen"};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem("ddr-app")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("ddr-app",JSON.stringify(st))}catch(e){};stats()};
-const stats=()=>{$("#s1").textContent=st.done.length+"/"+L.length;$("#s2").textContent=st.best+"/"+Q.length};
+const stats=()=>{$("#s1").textContent=st.done.length+"/"+L.length;$("#s2").textContent=Math.min(st.best,15)+"/15"};
 function show(v){st.view=v;document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==v);if(location.hash!=="#"+v)history.replaceState(null,"","#"+v)}
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.v);if(b.dataset.v==="lektionen")grid()}});
 $("#go").onclick=()=>{const n=L.findIndex((_,i)=>!st.done.includes(i));show(n<0?"quiz":"lektionen");if(n>=0)read(n);$("nav").scrollIntoView({behavior:"smooth"})};
@@ -300,13 +381,14 @@ const c=$("#c3");c.onclick=()=>c.classList.toggle("on");c.onkeydown=e=>{if(e.key
 $("#kn").onclick=()=>{ki=(ki+1)%K.length;card()};$("#kp").onclick=()=>{ki=(ki-1+K.length)%K.length;card()};$("#ks").onclick=()=>{ko.sort(()=>Math.random()-.5);ki=0;card()}}
 addEventListener("keydown",e=>{if($("#karten").hidden)return;if(e.key==="ArrowRight")$("#kn")?.click();if(e.key==="ArrowLeft")$("#kp")?.click()});
 let qo=[],qi=0,sc=0,wrong=[];
-function qstart(){qo=[...Q.keys()].sort(()=>Math.random()-.5);qi=0;sc=0;wrong=[];qq()}
-function qintro(){$("#quiz").innerHTML=`<div class="q center"><h2 class="v" style="color:var(--ink)">Quiz</h2><p>${Q.length} Fragen aus deinen Arbeitsblättern, in zufälliger Reihenfolge.<br>Bestes Ergebnis bisher: <b>${st.best} von ${Q.length}</b></p><button class="btn" id="qs">Quiz starten</button></div>`;$("#qs").onclick=qstart}
-function qq(){if(qi>=qo.length)return qend();const[f,o,r,x]=Q[qo[qi]];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function qstart(n){qo=mix([...Q.keys()]).slice(0,n||Q.length);qi=0;sc=0;wrong=[];qq()}
+function qintro(){$("#quiz").innerHTML=`<div class="q center"><h2 class="v" style="color:var(--ink)">Quiz</h2><p>${Q.length} Fragen aus deinen Arbeitsblättern. Jede Runde kommen andere Fragen in neuer Reihenfolge, auch die Antworten werden gemischt.<br>Bestes Ergebnis (Runde mit 15): <b>${st.best} von 15</b></p><div class="row"><button class="btn" id="qs">Schnelle Runde (15)</button><button class="btn g" id="qm">Mittlere Runde (30)</button><button class="btn g" id="qa">Alle ${Q.length} Fragen</button></div></div>`;$("#qs").onclick=()=>qstart(15);$("#qm").onclick=()=>qstart(30);$("#qa").onclick=()=>qstart()}
+function qq(){if(qi>=qo.length)return qend();const[f,o0,r0,x]=Q[qo[qi]];const ord=o0.length===2?[0,1]:mix([...o0.keys()]),o=ord.map(k=>o0[k]),r=ord.indexOf(r0);
 $("#quiz").innerHTML=`<div class="q"><div class="meta"><span>Frage ${qi+1} von ${qo.length}</span><span>${sc} richtig</span></div><div class="kbar"><i style="width:${qi/qo.length*100}%"></i></div><h3>${f}</h3>${o.map((t,j)=>`<button class="opt" data-j="${j}"><i>${"ABCD"[j]}</i><span>${t}</span></button>`).join("")}<div id="qx"></div></div>`;
 document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;document.querySelectorAll(".opt").forEach(c=>{c.disabled=true;if(+c.dataset.j===r)c.classList.add("right")});if(j===r)sc++;else{b.classList.add("wrong");wrong.push(qo[qi])}
 $("#qx").innerHTML=`<p class="expl"><b>${j===r?"Richtig!":"Leider falsch."}</b> ${x}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="qn">${qi<qo.length-1?"Nächste Frage ›":"Auswertung ›"}</button></div>`;$("#qn").focus();$("#qn").onclick=()=>{qi++;qq()}})}
-function qend(){if(sc>st.best)st.best=sc;save();const p=Math.round(sc/qo.length*100);const n=p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
+function qend(){if(qo.length===15&&sc>st.best)st.best=sc;save();const p=Math.round(sc/qo.length*100);const n=p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
 $("#quiz").innerHTML=`<div class="q center"><p class="big">${sc}/${qo.length}</p><h3>${p} % · ungefähr Note ${n}</h3><p>${p>=81?"Stark, du bist gut vorbereitet!":p>=50?"Solide. Schau dir die Fehler unten nochmal an.":"Lies die Lektionen nochmal und versuch es erneut."}</p>${wrong.length?`<div class="wr"><h3>Das solltest du wiederholen</h3><ul>${wrong.map(i=>`<li><b>${Q[i][0]}</b><br>Richtig: ${Q[i][1][Q[i][2]]}</li>`).join("")}</ul></div>`:""}<div class="row"><button class="btn" id="qr">Nochmal</button>${wrong.length?'<button class="btn g" id="qw">Nur Fehler üben</button>':""}</div></div>`;
 $("#qr").onclick=qstart;if(wrong.length)$("#qw").onclick=()=>{qo=[...wrong];qi=0;sc=0;wrong=[];qq()}}
 grid();card();qintro();stats();

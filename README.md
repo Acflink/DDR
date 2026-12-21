@@ -5,6 +5,6 @@ Lern-App im DDR-Design für die WSK-Klausur (2. Lehrjahr): die DDR von der Grün
 - 6 Lektionen mit Kurzfassung
 - Zeitstrahl nach Epochen
 - 20 Karteikarten
-- Quiz mit 28 Fragen und Auswertung
+- Quiz mit über 100 Fragen und Auswertung
 
 Einfach `index.html` im Browser öffnen. Mit GitHub Pages (Settings → Pages → Branch `main`) läuft die App auch online.
