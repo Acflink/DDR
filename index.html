@@ -115,6 +115,27 @@ td:first-child{font-weight:600}
 .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
 .wr{text-align:left;margin-top:16px}
 .wr li{margin:.5em 0}
+.mode .num{font-size:26px}
+.ordl{list-style:none;padding:0;margin:16px 0}
+.ordl li{display:flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0;user-select:none}
+.ordl li.drag{border-color:var(--blue);box-shadow:0 6px 16px rgb(0 0 0/.18);opacity:.9}
+.ordl li.right{border-color:var(--ok)}.ordl li.wrong{border-color:var(--r)}
+.ordl em{font-style:normal;font-weight:700;color:var(--blue)}
+.hd{flex:none;cursor:grab;touch-action:none;font-size:24px;line-height:1;padding:8px 10px;color:var(--mute)}
+.tx{flex:1}
+.mv{flex:none;display:flex;gap:4px}
+.mv button{width:40px;height:40px;border:0;border-radius:8px;background:var(--soft);cursor:pointer}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;margin:14px 0}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:22px;padding:8px 14px;cursor:grab;touch-action:none;min-height:44px;font-weight:600}
+.chip.sel{border-color:var(--blue);background:var(--soft)}
+.chip.right{border-color:var(--ok)}.chip.wrong{border-color:var(--r);text-decoration:line-through}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 8px 20px rgb(0 0 0/.25);background:var(--card)}
+.bins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bin{border:2px dashed var(--line);border-radius:14px;padding:12px;min-height:180px;cursor:pointer}
+.bin.over{border-color:var(--blue);background:var(--soft)}
+.bin h4{margin:0 0 8px;font:800 22px "Barlow Condensed","Arial Narrow",Arial,sans-serif;color:var(--blue)}
+.bl{display:flex;flex-wrap:wrap;gap:6px}
+.bl .chip{font-size:14px;padding:6px 10px}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.deco{max-width:300px;margin:0 auto}.htext{padding-bottom:0}.rd{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto;gap:4px}.side button{flex:none;width:auto}.side button span{display:none}.side .home span{display:inline}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -345,7 +366,63 @@ const Q=[
 ["Bring in die richtige Reihenfolge: Was kam ZUERST?",["Mauerbau","Gründung der DDR","Mauerfall","Montagsdemo am 9.10.1989"],1,"Reihenfolge: DDR 1949, Mauerbau 1961, 9.10.1989, Mauerfall 9.11.1989."],
 ["Bring in die richtige Reihenfolge: Was kam ZULETZT?",["Grenzöffnung Ungarn","Schabowskis Pressekonferenz","Tag der Deutschen Einheit","Leipziger Demo am 9.10."],2,"Der 3. Oktober 1990 war der Schlusspunkt."],
 ["Welches Ereignis gehört ins Jahr 1961?",["Gründung der DDR","Bau der Berliner Mauer","Gorbatschow kommt an die Macht","Einigungsvertrag"],1,"Am 13. August 1961 begann der Mauerbau."],
-["Welches Ereignis gehört ins Jahr 1985?",["Gorbatschow wird Generalsekretär der KPdSU","Mauerfall","Währungsreform","Bau der Grenzmauer 75"],0,"Damit begann die Reformpolitik in der Sowjetunion."]
+["Welches Ereignis gehört ins Jahr 1985?",["Gorbatschow wird Generalsekretär der KPdSU","Mauerfall","Währungsreform","Bau der Grenzmauer 75"],0,"Damit begann die Reformpolitik in der Sowjetunion."],
+["Welche Siegermacht verwaltete die Zone, aus der die DDR entstand?",["USA","Großbritannien","Frankreich","Sowjetunion"],3,"Die DDR entstand auf dem Gebiet der sowjetischen Besatzungszone."],
+["Wie viele Besatzungszonen gab es nach 1945?",["Zwei","Drei","Vier","Fünf"],2,"USA, Sowjetunion, Großbritannien und Frankreich bekamen je eine Zone."],
+["In wie viele Sektoren wurde Berlin aufgeteilt?",["Zwei","Drei","Vier","Sechs"],2,"Ein Sektor für jede der vier Siegermächte."],
+["Welche Länder gehörten zu den Benelux-Staaten, die an der Londoner Konferenz teilnahmen?",["Belgien, Niederlande, Luxemburg","Bulgarien, Norwegen, Lettland","Belgien, Norwegen, Litauen","Bayern, Niedersachsen, Lübeck"],0,"Mit USA, Großbritannien und Frankreich waren es sechs Mächte."],
+["Wann wurde Frankreichs Zone Teil der Trizone?",["1945","1947","1948","1949"],2,"Ab dem 1. April 1948 trat Frankreich der Bizone bei."],
+["Was sollte die Entnazifizierung erreichen?",["Mehr Fabriken bauen","Nationalsozialistisches Denken und Personal aus Staat und Gesellschaft entfernen","Die Mauer bauen","Die Währung ändern"],1,"Eines der 5 D der Potsdamer Grundsätze."],
+["Was bedeutet Demilitarisierung?",["Entwaffnung, Abschaffung des Militärs","Aufbau einer neuen Armee","Ausbau der Grenzanlagen","Einführung der Wehrpflicht"],0,"Deutschland sollte keinen Krieg mehr führen können."],
+["Was bedeutet Dezentralisierung?",["Alle Macht in der Hauptstadt bündeln","Macht auf viele Stellen verteilen","Die Wirtschaft verstaatlichen","Grenzen schließen"],1,"Der Staat sollte nicht mehr zentral von einer Stelle gelenkt werden."],
+["Warum gab es Streit zwischen den Siegermächten nach 1945?",["Über das Wetter","Über unterschiedliche Vorstellungen von Politik und Wirtschaft","Über die Olympischen Spiele","Über die Sprache"],1,"Der Westen wollte Demokratie und Marktwirtschaft, die Sowjetunion den Sozialismus."],
+["Welche Ziele verfolgten die USA mit dem Marshallplan?",["Europa wirtschaftlich stärken","Die DDR gründen","Deutschland demontieren","Den Warschauer Pakt aufbauen"],0,"Ein starkes Westeuropa sollte dem Kommunismus widerstehen."],
+["Was wurde 1949 in Westdeutschland verabschiedet?",["Der Einigungsvertrag","Das Grundgesetz","Die Verfassung der Sowjetunion","Der Fünfjahresplan"],1,"Das Grundgesetz ist bis heute die Verfassung Deutschlands."],
+["Wie hieß die Hauptstadt der DDR?",["Bonn","Leipzig","Ost-Berlin","Dresden"],2,"Ost-Berlin war Hauptstadt der DDR, Bonn die der BRD."],
+["Wie hieß die Hauptstadt der BRD bis zur Einheit?",["Berlin","Bonn","Frankfurt","München"],1,"Bonn war Regierungssitz der Bundesrepublik."],
+["Was bedeutet „Einparteiensystem“?",["Es gibt nur eine Partei mit echter Macht","Es gibt sehr viele Parteien","Parteien sind verboten","Jede Stadt hat eine Partei"],0,"In der DDR hatte die SED die alleinige Macht."],
+["Was bedeutet „Mehrparteiensystem“?",["Mehrere Parteien konkurrieren in freien Wahlen","Eine Partei bestimmt alles","Nur der Kanzler entscheidet","Parteien werden vom Ausland bestimmt"],0,"So war es in der BRD."],
+["Was ist typisch für eine Planwirtschaft?",["Der Staat legt Produktion und Preise fest","Angebot und Nachfrage bestimmen die Preise","Jeder darf jede Firma gründen","Es gibt keinen Staat"],0,"Die DDR orientierte sich an der Sowjetunion."],
+["Was ist typisch für die Soziale Marktwirtschaft?",["Freier Markt mit sozialer Absicherung","Alle Preise vom Staat festgelegt","Keine Steuern","Verbot von Privateigentum"],0,"Das Wirtschaftssystem der BRD."],
+["Welche Führungsmacht hatte der Ostblock?",["USA","Sowjetunion","China","Frankreich"],1,"Die Sowjetunion führte den Warschauer Pakt."],
+["Wie nennt man die Aufteilung der Welt nach 1945 in Ost und West?",["Zwei Machtblöcke","Europäische Union","Völkerbund","Commonwealth"],0,"Westen unter den USA, Osten unter der Sowjetunion."],
+["Welche Staaten standen sich im Kalten Krieg vor allem gegenüber?",["USA und Sowjetunion","Frankreich und England","China und Japan","BRD und Österreich"],0,"Zwischen 1945 und 1989 kam es nie zum direkten Krieg."],
+["Was bedeutet „repressiv“?",["Unterdrückend","Frei","Wirtschaftlich stark","Demokratisch"],0,"Die DDR war ein repressives System mit Überwachung und Strafen."],
+["Was bedeutet „Repressalien“ für Ausreisewillige?",["Strafen und Benachteiligungen","Geschenke","Reiseerlaubnis","Bessere Wohnungen"],0,"Zum Beispiel Nachteile im Beruf."],
+["Wo fotografierte man 1961 Westberliner, die über die Mauer winkten?",["Bernauer Straße","Kurfürstendamm","Alexanderplatz","Unter den Linden"],0,"Das Bild zeigt den „letzten Gruß“ an Verwandte im Osten."],
+["Was bewachten DDR-Grenztruppen am 13. August 1961 am Potsdamer Platz?",["Die ersten Abriegelungen","Eine Parade","Einen Bahnhof","Ein Fußballspiel"],0,"Bildtitel im Arbeitsblatt: „Letzter Blick auf die andere Seite der Stadt“."],
+["Was wurde im Grenzgebiet ab 1962 abgerissen?",["Häuser, für ein freies Schussfeld","Kirchen in West-Berlin","Die Hinterlandmauer","Der Fernsehturm"],0,"Die Grenze sollte frei einsehbar sein."],
+["Was war ab 1965 neu an der Mauer?",["Stahlbetonplatten, Wachtürme und Beleuchtung","Holzzäune","Ein Wassergraben","Graffiti auf der Ostseite"],0,"Das war die 3. Generation der Mauer."],
+["Was war oben auf der „Grenzmauer 75“?",["Ein glattes Rohr","Stacheldraht und Glasscherben","Eine Straße","Blumenkästen"],0,"Am Rohr konnte man sich nicht festhalten."],
+["Was war die Lichttrasse?",["Starke Lampen, die den Grenzstreifen nachts beleuchteten","Eine U-Bahn-Linie","Ein Leuchtturm","Eine Straßenbahn"],0,"So konnte nachts niemand unbemerkt flüchten."],
+["Was löste der Signalzaun aus?",["Stillen Alarm bei Berührung","Musik","Ein Feuerwerk","Einen Stromausfall"],0,"Die Wachtürme wurden sofort informiert."],
+["Wozu dienten Hundelaufanlagen?",["Wachhunde blockierten bestimmte Abschnitte","Hundeschule für Kinder","Haustiere der Soldaten","Tierheim"],0,"Teil des Grenzsystems."],
+["Was war das Besondere am Kontrollstreifen?",["Gehakter Sand, auf dem jede Spur sichtbar war","Er war aus Gras","Dort durfte jeder spazieren","Es war ein Fluss"],0,"Deshalb hieß er auch „Todesstreifen“."],
+["Wie lang war die innerdeutsche Grenze ungefähr insgesamt?",["87 km","870 km","8.700 km","87.000 km"],1,"Rund 870 km Grenzzaun gab es laut Arbeitsblatt."],
+["Bis wann gab es Minen an der innerdeutschen Grenze?",["1961","1970","1983/84","1990"],2,"Minen und Selbstschussanlagen wurden bis 1983/84 abgebaut."],
+["Was zeigt der Film „Das kurze Leben des Chris Gueffroy“?",["Die Geschichte des letzten Maueropfers","Den Bau des Fernsehturms","Das Leben von Gorbatschow","Die Olympischen Spiele 1972"],0,"Regie: Klaus Salge, 2011."],
+["Warum ließ die SED-Führung schießen, obwohl es Kritik gab?",["Um Fluchten dauerhaft zu verhindern","Aus Langeweile","Auf Befehl der USA","Um Touristen zu erschrecken"],0,"Nur die Androhung der Todesstrafe bot dem Regime Sicherheit."],
+["Was wollte die SED mit dem Schießbefehl erreichen?",["Fluchten unterbinden","Den Tourismus fördern","Mehr Arbeitsplätze","Die Einheit vorbereiten"],0,"Dafür nahm sie Tote in Kauf."],
+["Was waren Ostblockstaaten?",["Staaten unter Einfluss der Sowjetunion","Staaten der NATO","Länder in Asien","Neutrale Staaten"],0,"Zum Beispiel Polen, Ungarn, ČSSR, DDR."],
+["Was hätten demokratische Reformen für die SED bedeutet?",["Das Ende ihrer Alleinherrschaft","Mehr Macht","Mehr Geld","Nichts"],0,"Deshalb lehnte die SED jede Reform ab."],
+["Welche Wirkung hatten Gorbatschows Reformen in der DDR?",["Die Bevölkerung schöpfte Hoffnung","Die SED wurde beliebter","Die Mauer wurde höher","Nichts passierte"],0,"Doch die SED blieb bei ihrem harten Kurs."],
+["Welche Gruppen entstanden 1988 unter dem Dach der Kirche?",["Friedens-, Umwelt- und Menschenrechtsgruppen","Sportvereine","Parteien der SED","Militärische Einheiten"],0,"Die DDR reagierte mit Bespitzelung und Verhaftungen."],
+["Wie reagierte die DDR auf die ersten Oppositionsgruppen?",["Mit Bespitzelung und Verhaftungswellen","Mit Lob","Mit freien Wahlen","Mit Reisefreiheit"],0,"Trotzdem wuchsen die Proteste."],
+["Wer hatte die Idee der „Ausreise“ als Lösung abgelehnt und wollte bleiben?",["Die Demonstranten mit „Wir sind das Volk!“","Die SED","Die Stasi","Die Sowjetunion"],0,"Sie wollten die DDR von innen verändern."],
+["Was bedeutet „Souveränität“ beim Ruf „Wir sind das Volk!“?",["Das Volk beansprucht die Macht im Staat","Das Volk will auswandern","Das Volk will einen König","Das Volk will Krieg"],0,"Die Bürger sahen sich selbst als Herren des Staates."],
+["Wie viele Menschen demonstrierten am 9. Oktober 1989 in Leipzig?",["7.000","70.000","700.000","7 Millionen"],1,"Ihnen standen bewaffnete Polizisten gegenüber, die nicht eingriffen."],
+["Was war „erstmals seit Bestehen der DDR“ am 9. Oktober 1989?",["Die Bevölkerung setzte sich friedlich gegen den Staat durch","Es gab Schnee","Die Mauer wurde gebaut","Es gab freie Wahlen"],0,"Dieser Tag brachte den Sieg der friedlichen Revolution."],
+["Was war KEIN Entwicklungsschritt zum Mauerfall?",["Reformen in der Sowjetunion","Fluchtwelle über Ungarn","Einführung des Euro","Demonstrationen in der DDR"],2,"Den Euro gab es erst ab 1999/2002."],
+["Welche Stimmung zeigt das Foto vom 9. November 1989?",["Erleichterung, Stolz und Freude","Trauer und Angst","Langeweile","Wut auf den Westen"],0,"Menschen sitzen und stehen dicht gedrängt auf der Mauer."],
+["Was legalisierte die neue Reiseregelung vom 9. November 1989?",["Die Ausreise aus der DDR","Den Schießbefehl","Den Warschauer Pakt","Die Planwirtschaft"],0,"Damit verlor die Mauer ihren Sinn."],
+["Was bedeutete der Mauerfall für die Mauer?",["Sie verlor ihre Daseinsberechtigung","Sie wurde verstärkt","Sie wurde verlängert","Nichts"],0,"Kurz danach wurde sie abgerissen."],
+["Was war am 3. Oktober 1990 mit der DDR?",["Sie trat der Bundesrepublik bei und hörte auf zu existieren","Sie feierte Geburtstag","Sie trat der NATO bei und blieb eigener Staat","Sie baute eine neue Mauer"],0,"Seitdem gibt es nur noch einen deutschen Staat."],
+["Wer rief am 9. November 1918 die „Deutsche Republik“ aus?",["Philipp Scheidemann","Walter Ulbricht","Adolf Hitler","Helmut Kohl"],0,"Am gleichen Tag rief Karl Liebknecht die sozialistische Republik aus."],
+["Wer dankte am 9. November 1918 ab?",["Kaiser Wilhelm II.","Erich Honecker","Napoleon","Bismarck"],0,"Reichskanzler Max von Baden verkündete die Abdankung."],
+["Was zeigt die Grafik von 2014 zur Einheit?",["Viele sehen die Einheit als noch nicht vollendet","Alle sind zufrieden","Niemand kennt die DDR","Die Mauer steht noch"],0,"44 % meinten „eher nein“."],
+["Was meint man mit „Mauer in den Köpfen“?",["Ost und West fühlen sich innerlich noch getrennt","Eine echte Mauer in Berlin","Kopfschmerzen","Ein Museum"],0,"Trotz Einheit gibt es Vorurteile und Unterschiede."],
+["Welches Problem hatte der Osten nach der Einheit bei der Produktivität?",["Sie war geringer als im Westen","Sie war viel höher","Sie war gleich","Es gab keine Betriebe"],0,"Dazu kam eine höhere Arbeitslosigkeit."],
+["Wer wanderte nach der Einheit besonders häufig aus dem Osten ab?",["Junge Menschen","Rentner","Kinder unter 5","Soldaten"],0,"Das verstärkte die Probleme in vielen Regionen."]
 ];
 
 const E=[{n:"Teilung und zwei Staaten",y:"1945–1961",c:"--e1",l:[0,1]},{n:"Leben mit der Mauer",y:"1961–1988",c:"--e2",l:[2,3]},{n:"Wende und Einheit",y:"1989–1990",c:"--e3",l:[4,5]}];
@@ -380,17 +457,95 @@ function card(){const[a,b]=K[ko[ki]];$("#karten").innerHTML=`<div class="kc"><h2
 const c=$("#c3");c.onclick=()=>c.classList.toggle("on");c.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();c.click()}};
 $("#kn").onclick=()=>{ki=(ki+1)%K.length;card()};$("#kp").onclick=()=>{ki=(ki-1+K.length)%K.length;card()};$("#ks").onclick=()=>{ko.sort(()=>Math.random()-.5);ki=0;card()}}
 addEventListener("keydown",e=>{if($("#karten").hidden)return;if(e.key==="ArrowRight")$("#kn")?.click();if(e.key==="ArrowLeft")$("#kp")?.click()});
-let qo=[],qi=0,sc=0,wrong=[];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function qstart(n){qo=mix([...Q.keys()]).slice(0,n||Q.length);qi=0;sc=0;wrong=[];qq()}
-function qintro(){$("#quiz").innerHTML=`<div class="q center"><h2 class="v" style="color:var(--ink)">Quiz</h2><p>${Q.length} Fragen aus deinen Arbeitsblättern. Jede Runde kommen andere Fragen in neuer Reihenfolge, auch die Antworten werden gemischt.<br>Bestes Ergebnis (Runde mit 15): <b>${st.best} von 15</b></p><div class="row"><button class="btn" id="qs">Schnelle Runde (15)</button><button class="btn g" id="qm">Mittlere Runde (30)</button><button class="btn g" id="qa">Alle ${Q.length} Fragen</button></div></div>`;$("#qs").onclick=()=>qstart(15);$("#qm").onclick=()=>qstart(30);$("#qa").onclick=()=>qstart()}
-function qq(){if(qi>=qo.length)return qend();const[f,o0,r0,x]=Q[qo[qi]];const ord=o0.length===2?[0,1]:mix([...o0.keys()]),o=ord.map(k=>o0[k]),r=ord.indexOf(r0);
+/* Daten für Jahreszahlen und Reihenfolge: [Sortierwert, Datum, Ereignis] */
+const D=[
+[19181109,"9. November 1918","Novemberrevolution: Scheidemann ruft die Republik aus"],
+[19231109,"9. November 1923","Hitler-Putsch in München"],
+[19381109,"9. November 1938","Reichspogromnacht"],
+[19450508,"8. Mai 1945","Kapitulation der Wehrmacht, Kriegsende in Europa"],
+[19450717,"Sommer 1945","Potsdamer Konferenz: vier Besatzungszonen"],
+[19470101,"1947","Bildung der Bizone (USA und Großbritannien)"],
+[19470605,"1947","Ankündigung des Marshallplans"],
+[19480401,"1948","Bildung der Trizone (Frankreich kommt dazu)"],
+[19480620,"1948","Währungsreform in den Westzonen"],
+[19480624,"1948–1949","Berlin-Blockade und Luftbrücke"],
+[19490523,"23. Mai 1949","Grundgesetz: Gründung der BRD"],
+[19491007,"7. Oktober 1949","Gründung der DDR"],
+[19540101,"1954","Sperrgebiet an der innerdeutschen Grenze eingerichtet"],
+[19610813,"13. August 1961","Beginn des Mauerbaus"],
+[19620101,"1962","Erste feste Steinmauer (2. Generation)"],
+[19650101,"1965","Mauer aus Stahlbetonplatten (3. Generation)"],
+[19750101,"1975","„Grenzmauer 75“ (4. Generation)"],
+[19840101,"1983/84","Abbau der Minen an der innerdeutschen Grenze"],
+[19850311,"1985","Gorbatschow wird Generalsekretär der KPdSU"],
+[19880101,"1988","Oppositionsgruppen unter dem Dach der Kirche"],
+[19890205,"Februar 1989","Chris Gueffroy wird an der Mauer erschossen"],
+[19890502,"Mai 1989","Ungarn baut die Sperranlagen zu Österreich ab"],
+[19890507,"Mai 1989","Wahlfälschung bei der DDR-Kommunalwahl nachgewiesen"],
+[19890604,"4. Juni 1989","Blutige Niederschlagung der Proteste in Peking"],
+[19890910,"10. September 1989","Ungarn öffnet die Grenze nach Österreich"],
+[19891003,"3. Oktober 1989","DDR schließt die Grenze zur Tschechoslowakei"],
+[19891009,"9. Oktober 1989","70.000 demonstrieren friedlich in Leipzig"],
+[19891109,"9. November 1989","Schabowski-Pressekonferenz, Mauerfall"],
+[19901003,"3. Oktober 1990","Wiedervereinigung, Tag der Deutschen Einheit"],
+[20110101,"2011","BIP pro Kopf im Osten bei rund 73 % des Westens"],
+[20140101,"2014","Umfrage: nur 4 % sehen Ost und West komplett vereinigt"]];
+/* Datumsfragen: aus jedem Eintrag zwei Fragen */
+const near=(i,key)=>{const seen=new Set([D[i][key]]),c=[];for(const j of D.map((d,j)=>j).sort((a,b)=>Math.abs(a-i)-Math.abs(b-i)))if(!seen.has(D[j][key])){seen.add(D[j][key]);c.push(j)}return mix(c.slice(0,6)).slice(0,3)};
+function dq(i,rev){const d=D[i];if(!rev){const o=mix([i,...near(i,1)]);return[`Wann war das? <br><span style="color:var(--blue)">${d[2]}</span>`,o.map(j=>D[j][1]),o.indexOf(i),`${d[1]}: ${d[2]}.`]}
+const o=mix([i,...near(i,2)]);return[`Was geschah ${/^\d+\./.test(d[1])?"am":/^\d{4}/.test(d[1])?"im Jahr":"im"} <span style="color:var(--blue)">${d[1]}</span>?`,o.map(j=>D[j][2]),o.indexOf(i),`${d[1]}: ${d[2]}.`]}
+const DQ=D.flatMap((d,i)=>[dq(i,0),dq(i,1)]);
+/* BRD oder DDR? */
+const Z=[["Soziale Marktwirtschaft","BRD"],["Planwirtschaft","DDR"],["NATO","BRD"],["Warschauer Pakt","DDR"],["SED","DDR"],["Grundgesetz","BRD"],["Freie und geheime Wahlen","BRD"],["Einheitslisten bei Wahlen","DDR"],["Demokratischer Bundesstaat","BRD"],["Zentralistischer Einheitsstaat","DDR"],["Führungsmacht USA","BRD"],["Führungsmacht Sowjetunion","DDR"],["Stasi","DDR"],["FDJ","DDR"],["Hauptstadt Bonn","BRD"],["Hauptstadt Ost-Berlin","DDR"],["Gegründet am 23. Mai 1949","BRD"],["Gegründet am 7. Oktober 1949","DDR"],["Walter Ulbricht","DDR"],["Mehrparteiensystem","BRD"],["Marshallplan-Hilfe","BRD"],["Brandenburg, Sachsen, Thüringen","DDR"],["Bayern, Hessen, Niedersachsen","BRD"],["Montagsdemonstrationen 1989","DDR"],["Währungsreform 1948","BRD"],["Schießbefehl an der Grenze","DDR"]];
+let qo=[],qi=0,sc=0,wrong=[],qmode="mix";
+const TOTAL=Q.length+DQ.length;
+const back='<button class="btn g" id="qb">‹ Übungsauswahl</button>';
+function qintro(){$("#quiz").innerHTML=`<h2 class="v">Quiz</h2><p class="lead">${TOTAL} Fragen plus Reihenfolge- und Zuordnungsübungen. Jede Runde wird neu gemischt.</p><div class="grid">
+<button class="lesson mode" data-m="mix" style="--c:var(--e1)"><div class="num">?</div><div><strong>Gemischtes Quiz</strong><small>${Q.length} Fragen zu allen Themen</small><p>Runden mit 15, 30 oder allen Fragen.</p><span class="tag">Bestes: ${Math.min(st.best,15)}/15</span></div></button>
+<button class="lesson mode" data-m="dat" style="--c:var(--e3)"><div class="num">19</div><div><strong>Jahreszahlen</strong><small>${DQ.length} Fragen zu ${D.length} Daten</small><p>„Wann war das?“ und „Was geschah da?“</p><span class="tag">Bestes: ${st.bd||0}/15</span></div></button>
+<button class="lesson mode" data-m="ord" style="--c:var(--e2)"><div class="num">↕</div><div><strong>Reihenfolge</strong><small>Drag and drop</small><p>Bring 5 Ereignisse in die richtige zeitliche Reihenfolge.</p><span class="tag">Geschafft: ${st.ord||0}</span></div></button>
+<button class="lesson mode" data-m="zu" style="--c:var(--e1)"><div class="num">⇄</div><div><strong>BRD oder DDR?</strong><small>Zuordnen</small><p>Zieh Begriffe auf die richtige Seite.</p><span class="tag">Bestes: ${st.zu||0}/10</span></div></button></div>`;
+$("#quiz").querySelectorAll(".mode").forEach(b=>b.onclick=()=>({mix:mixMenu,dat:()=>qstart(DQ,15,"dat"),ord:ordStart,zu:zuStart})[b.dataset.m]())}
+function hookBack(){const b=$("#qb");if(b)b.onclick=qintro}
+function mixMenu(){$("#quiz").innerHTML=`<div class="q center"><h3>Gemischtes Quiz</h3><p>Wie viele Fragen willst du?</p><div class="row"><button class="btn" id="q1">15 Fragen</button><button class="btn g" id="q2">30 Fragen</button><button class="btn g" id="q3">Alle ${Q.length}</button></div><div class="row">${back}</div></div>`;$("#q1").onclick=()=>qstart(Q,15,"mix");$("#q2").onclick=()=>qstart(Q,30,"mix");$("#q3").onclick=()=>qstart(Q,0,"mix");hookBack()}
+function qstart(pool,n,m){qmode=m;qo=mix(pool).slice(0,n||pool.length);qi=0;sc=0;wrong=[];qq()}
+function qq(){if(qi>=qo.length)return qend();const[f,o0,r0,x]=qo[qi];const ord=o0.length===2?[0,1]:mix([...o0.keys()]),o=ord.map(k=>o0[k]),r=ord.indexOf(r0);
 $("#quiz").innerHTML=`<div class="q"><div class="meta"><span>Frage ${qi+1} von ${qo.length}</span><span>${sc} richtig</span></div><div class="kbar"><i style="width:${qi/qo.length*100}%"></i></div><h3>${f}</h3>${o.map((t,j)=>`<button class="opt" data-j="${j}"><i>${"ABCD"[j]}</i><span>${t}</span></button>`).join("")}<div id="qx"></div></div>`;
 document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;document.querySelectorAll(".opt").forEach(c=>{c.disabled=true;if(+c.dataset.j===r)c.classList.add("right")});if(j===r)sc++;else{b.classList.add("wrong");wrong.push(qo[qi])}
 $("#qx").innerHTML=`<p class="expl"><b>${j===r?"Richtig!":"Leider falsch."}</b> ${x}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="qn">${qi<qo.length-1?"Nächste Frage ›":"Auswertung ›"}</button></div>`;$("#qn").focus();$("#qn").onclick=()=>{qi++;qq()}})}
-function qend(){if(qo.length===15&&sc>st.best)st.best=sc;save();const p=Math.round(sc/qo.length*100);const n=p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
-$("#quiz").innerHTML=`<div class="q center"><p class="big">${sc}/${qo.length}</p><h3>${p} % · ungefähr Note ${n}</h3><p>${p>=81?"Stark, du bist gut vorbereitet!":p>=50?"Solide. Schau dir die Fehler unten nochmal an.":"Lies die Lektionen nochmal und versuch es erneut."}</p>${wrong.length?`<div class="wr"><h3>Das solltest du wiederholen</h3><ul>${wrong.map(i=>`<li><b>${Q[i][0]}</b><br>Richtig: ${Q[i][1][Q[i][2]]}</li>`).join("")}</ul></div>`:""}<div class="row"><button class="btn" id="qr">Nochmal</button>${wrong.length?'<button class="btn g" id="qw">Nur Fehler üben</button>':""}</div></div>`;
-$("#qr").onclick=qstart;if(wrong.length)$("#qw").onclick=()=>{qo=[...wrong];qi=0;sc=0;wrong=[];qq()}}
+const note=p=>p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
+function qend(){if(qo.length===15){if(qmode==="mix"&&sc>st.best)st.best=sc;if(qmode==="dat"&&sc>(st.bd||0))st.bd=sc}save();const p=Math.round(sc/qo.length*100);const all=qo;
+$("#quiz").innerHTML=`<div class="q center"><p class="big">${sc}/${qo.length}</p><h3>${p} % · ungefähr Note ${note(p)}</h3><p>${p>=81?"Stark, du bist gut vorbereitet!":p>=50?"Solide. Schau dir die Fehler unten nochmal an.":"Lies die Lektionen nochmal und versuch es erneut."}</p>${wrong.length?`<div class="wr"><h3>Das solltest du wiederholen</h3><ul>${wrong.map(q=>`<li><b>${q[0]}</b><br>Richtig: ${q[1][q[2]]}</li>`).join("")}</ul></div>`:""}<div class="row"><button class="btn" id="qr">Neue Runde</button>${wrong.length?'<button class="btn g" id="qw">Nur Fehler üben</button>':""}${back}</div></div>`;
+$("#qr").onclick=()=>qstart(qmode==="dat"?DQ:Q,all.length===Q.length||all.length===DQ.length?0:all.length,qmode);if(wrong.length)$("#qw").onclick=()=>{qo=mix(wrong);qi=0;sc=0;wrong=[];qq()};hookBack()}
+/* Drag and drop: Reihenfolge */
+function dragList(list,onMove){let drag=null;
+list.addEventListener("pointerdown",e=>{const h=e.target.closest(".hd");if(!h)return;drag=h.closest("li");drag.classList.add("drag");h.setPointerCapture(e.pointerId);e.preventDefault()});
+list.addEventListener("pointermove",e=>{if(!drag)return;const t=document.elementFromPoint(e.clientX,e.clientY)?.closest("li");if(!t||t===drag||t.parentNode!==list)return;const r=t.getBoundingClientRect();list.insertBefore(drag,e.clientY<r.top+r.height/2?t:t.nextSibling);onMove&&onMove()});
+const end=()=>{if(drag){drag.classList.remove("drag");drag=null}};list.addEventListener("pointerup",end);list.addEventListener("pointercancel",end);
+list.addEventListener("click",e=>{const b=e.target.closest("[data-mv]");if(!b)return;const li=b.closest("li");if(b.dataset.mv==="u"&&li.previousElementSibling)list.insertBefore(li,li.previousElementSibling);if(b.dataset.mv==="d"&&li.nextElementSibling)list.insertBefore(li.nextElementSibling,li)})}
+let ordSet=[];
+function ordStart(){const pick=[];const pool=mix(D.map((_,i)=>i));for(const i of pool){if(pick.every(j=>D[j][1]!==D[i][1]&&Math.abs(D[j][0]-D[i][0])>50))pick.push(i);if(pick.length===5)break}ordSet=pick;
+$("#quiz").innerHTML=`<div class="q"><h3>Bring die Ereignisse in die richtige Reihenfolge</h3><p class="center" style="text-align:left">Ganz oben das früheste. Zieh am Griff ≡ oder nutz die Pfeile.</p><ol class="ordl" id="ol">${mix(pick).map(i=>`<li data-i="${i}"><span class="hd" aria-hidden="true">≡</span><span class="tx">${D[i][2]}<em></em></span><span class="mv"><button data-mv="u" aria-label="nach oben">▲</button><button data-mv="d" aria-label="nach unten">▼</button></span></li>`).join("")}</ol><div id="ox"></div><div class="row"><button class="btn" id="oc">Prüfen</button>${back}</div></div>`;
+dragList($("#ol"));$("#oc").onclick=ordCheck;hookBack()}
+function ordCheck(){const lis=[...$("#ol").children],cor=[...ordSet].sort((a,b)=>D[a][0]-D[b][0]);let ok=0;lis.forEach((li,k)=>{const i=+li.dataset.i;const good=i===cor[k];if(good)ok++;li.classList.toggle("right",good);li.classList.toggle("wrong",!good);li.querySelector("em").textContent=" · "+D[i][1]});
+if(ok===5){st.ord=(st.ord||0)+1;save()}
+$("#ox").innerHTML=`<p class="expl"><b>${ok===5?"Perfekt, alles richtig!":ok+" von 5 an der richtigen Stelle."}</b> ${ok===5?"":"Richtig wäre: "+cor.map(i=>D[i][1]+" "+D[i][2]).join(" → ")}</p>`;$("#oc").textContent="Neue Runde";$("#oc").onclick=ordStart}
+/* Zuordnen BRD / DDR */
+let zuSet=[],zuSel=null;
+function zuStart(){zuSet=mix(Z.map((_,i)=>i)).slice(0,10);zuSel=null;
+$("#quiz").innerHTML=`<div class="q"><h3>BRD oder DDR?</h3><p style="color:var(--mute)">Zieh jeden Begriff in die richtige Spalte. Oder tipp erst den Begriff und dann die Spalte.</p><div class="pool" id="zp">${zuSet.map(i=>`<button class="chip" data-i="${i}">${Z[i][0]}</button>`).join("")}</div><div class="bins"><div class="bin" data-b="BRD"><h4>BRD</h4><div class="bl"></div></div><div class="bin" data-b="DDR"><h4>DDR</h4><div class="bl"></div></div></div><div id="zx"></div><div class="row"><button class="btn" id="zc">Prüfen</button>${back}</div></div>`;
+const q=$("#quiz .q");let drag=null,ghost=null,sx=0,sy=0,moved=false;
+q.addEventListener("pointerdown",e=>{const c=e.target.closest(".chip");if(!c||c.disabled)return;drag=c;sx=e.clientX;sy=e.clientY;moved=false;c.setPointerCapture(e.pointerId)});
+q.addEventListener("pointermove",e=>{if(!drag)return;if(!moved&&Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;if(!moved){moved=true;ghost=drag.cloneNode(true);ghost.className="chip ghost";document.body.appendChild(ghost)}ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";
+document.querySelectorAll(".bin").forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle("over",e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)})});
+q.addEventListener("pointerup",e=>{if(!drag)return;if(moved){ghost.remove();const b=[...document.querySelectorAll(".bin")].find(b=>b.classList.contains("over"));document.querySelectorAll(".bin").forEach(b=>b.classList.remove("over"));if(b)b.querySelector(".bl").appendChild(drag)}else{document.querySelectorAll(".chip.sel").forEach(c=>c.classList.remove("sel"));zuSel=drag;drag.classList.add("sel")}drag=null});
+q.addEventListener("click",e=>{const b=e.target.closest(".bin");if(b&&zuSel){b.querySelector(".bl").appendChild(zuSel);zuSel.classList.remove("sel");zuSel=null}});
+$("#zc").onclick=zuCheck;hookBack()}
+function zuCheck(){const left=$("#zp").children.length;if(left){$("#zx").innerHTML=`<p class="expl">Noch ${left} Begriff${left>1?"e":""} übrig. Ordne erst alle zu.</p>`;return}let ok=0;
+document.querySelectorAll(".bin").forEach(b=>b.querySelectorAll(".chip").forEach(c=>{const g=Z[+c.dataset.i][1]===b.dataset.b;if(g)ok++;c.classList.add(g?"right":"wrong");c.disabled=true}));
+if(ok>(st.zu||0)){st.zu=ok;save()}
+$("#zx").innerHTML=`<p class="expl"><b>${ok} von 10 richtig.</b> ${ok===10?"Super!":"Die roten Begriffe gehören auf die andere Seite."}</p>`;$("#zc").textContent="Neue Runde";$("#zc").onclick=zuStart}
 grid();card();qintro();stats();
 const V=["lektionen","zeitstrahl","karten","quiz"],h=location.hash.slice(1);if(V.includes(h))show(h);
 addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(V.includes(v))show(v)});
